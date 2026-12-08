@@ -1737,7 +1737,7 @@
       <div class="context__visual reveal reveal--right reveal--delay-1">
         <div class="frame" style="top:-44px;right:-44px;width:68%;height:72%"><i></i><i></i><i></i><i></i></div>
         <div class="frame" style="bottom:-36px;left:-36px;width:46%;height:42%;--fdelay:-4.5s"><i></i><i></i><i></i><i></i></div>
-        <img src="img/fita-metrica.png" alt="Rosto de mulher envolto por fitas métricas — o rosto pós-caneta" class="context__img">
+        <img src="img/fita-metrica.png" alt="Rosto de mulher envolto por566633 fitas métricas — o rosto pós-caneta" class="context__img">
       </div>
     </div>
   </section>
@@ -2013,14 +2013,42 @@
   </footer>
 
   <script>
-    // Download do relatório após envio válido do formulário
+    // Envio do lead para o Make (→ Pipedrive COMERCIAL) e download do relatório
     (function () {
       var PDF_URL = 'relatorio-beauty-economy-2027.pdf';
+      var WEBHOOK_URL = 'https://hook.eu2.make.com/d61jvd29nvfnttwk7qpw9tu4z2yevpoa';
+      var TRACK_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'fbclid'];
       var form = document.getElementById('lead-form');
       if (!form) return;
+
+      // Guarda UTMs/click IDs da URL para não perder se a pessoa navegar antes de enviar
+      var qs = new URLSearchParams(location.search);
+      TRACK_KEYS.forEach(function (k) {
+        var v = qs.get(k);
+        if (v) { try { sessionStorage.setItem(k, v); } catch (err) { } }
+      });
+
+      function sendLead() {
+        var data = new URLSearchParams();
+        new FormData(form).forEach(function (v, k) { data.append(k, v); });
+        data.set('consentimento', form.consentimento.checked ? 'sim' : 'nao');
+        TRACK_KEYS.forEach(function (k) {
+          var v = qs.get(k);
+          if (!v) { try { v = sessionStorage.getItem(k); } catch (err) { } }
+          if (v) data.set(k, v); // campos vazios são recusados pelo Pipedrive
+        });
+        data.set('origem', location.href);
+        try {
+          fetch(WEBHOOK_URL, { method: 'POST', mode: 'no-cors', keepalive: true, body: data });
+        } catch (err) { }
+      }
+
       form.addEventListener('submit', function (e) {
         e.preventDefault();
         if (!form.checkValidity()) { form.reportValidity(); return; }
+        if (form.dataset.sent) { return; }
+        form.dataset.sent = '1';
+        sendLead();
         var a = document.createElement('a');
         a.href = PDF_URL;
         a.download = 'Futurologia-Beauty-Economy-2027.pdf';
