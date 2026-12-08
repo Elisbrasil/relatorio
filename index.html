@@ -1,929 +1,2123 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Futurologia da Beauty Economy 2027 — Academia da Independência</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-<style>
-*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-:root{
-  --red:#C8102E;
-  --red-dark:#A80D24;
-  --black:#0A0A0A;
-  --white:#FFFFFF;
-  --warm-bg:#F5F3F0;
-  --text:#333333;
-  --text-light:#666666;
-  --max-w:1400px;
-  --side-pad:clamp(24px, 5vw, 80px);
-  --px:8px;
-}
-html{font-size:16px;scroll-behavior:smooth;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
-body{font-family:'Inter',system-ui,-apple-system,sans-serif;color:var(--text);background:var(--white);line-height:1.6;overflow-x:hidden}
-img{display:block;max-width:100%;height:auto}
-a{color:inherit;text-decoration:none}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Futurologia da Beauty Economy 2027 — Academia da Independência</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
+    }
 
-.container{max-width:var(--max-w);margin:0 auto;padding:0 var(--side-pad)}
-.label{font-size:0.7rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-light)}
+    :root {
+      --red: #C8102E;
+      --red-dark: #A80D24;
+      --black: #0A0A0A;
+      --white: #FFFFFF;
+      --warm-bg: #F5F3F0;
+      --text: #333333;
+      --text-light: #666666;
+      --max-w: 1400px;
+      --side-pad: clamp(24px, 5vw, 80px);
+      --px: 8px;
+    }
 
-/* ─── Pixel Grid (static accents) ─── */
-.pixel-grid{display:grid;gap:3px}
-.pixel-grid--3x3{grid-template-columns:repeat(3,var(--px));grid-template-rows:repeat(3,var(--px))}
-.pixel-grid--4x4{grid-template-columns:repeat(4,var(--px));grid-template-rows:repeat(4,var(--px))}
-.px{background:var(--red)}
-.px--white{background:var(--white)}
-.px--light{background:rgba(200,16,46,0.25)}
-.px--empty{background:transparent}
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale
+    }
 
-/* ─── Animated Floating Pixels ─── */
-@keyframes px-drift-up{
-  0%{transform:translate(0,0) scale(0);opacity:0}
-  12%{transform:translate(0,0) scale(1);opacity:1}
-  88%{opacity:0.8}
-  100%{transform:translate(var(--dx,10px),var(--dy,-60px)) scale(0.4);opacity:0}
-}
-@keyframes px-drift-diag{
-  0%{transform:translate(0,0) scale(0);opacity:0}
-  15%{transform:translate(2px,-4px) scale(1);opacity:0.9}
-  85%{opacity:0.6}
-  100%{transform:translate(var(--dx,30px),var(--dy,-50px)) scale(0.2);opacity:0}
-}
-@keyframes px-pulse{
-  0%,100%{opacity:0;transform:scale(0)}
-  20%{opacity:1;transform:scale(1)}
-  80%{opacity:0.7;transform:scale(1)}
-}
-.pixel-float{
-  position:absolute;
-  width:var(--size,8px);height:var(--size,8px);
-  background:var(--color,var(--red));
-  animation:var(--anim,px-drift-up) var(--dur,4s) var(--delay,0s) infinite;
-  pointer-events:none;
-  z-index:4;
-}
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden
+    }
 
-/* ─── Animated outline frames (squares drawing themselves) ─── */
-.frame{position:absolute;pointer-events:none;z-index:0;--fc:rgba(200,16,46,0.4);--fd:9s;--fdelay:0s}
-.frame i{position:absolute;background:var(--fc);opacity:0;animation-duration:var(--fd);animation-delay:var(--fdelay);animation-iteration-count:infinite;animation-timing-function:cubic-bezier(.65,0,.35,1)}
-.frame i:nth-child(1){top:0;left:0;width:100%;height:1.5px;transform-origin:left;animation-name:fr-top}
-.frame i:nth-child(2){top:0;right:0;width:1.5px;height:100%;transform-origin:top;animation-name:fr-right}
-.frame i:nth-child(3){bottom:0;right:0;width:100%;height:1.5px;transform-origin:right;animation-name:fr-bottom}
-.frame i:nth-child(4){bottom:0;left:0;width:1.5px;height:100%;transform-origin:bottom;animation-name:fr-left}
-@keyframes fr-top{0%{opacity:1;transform:scaleX(0)}12%{opacity:1;transform:scaleX(1)}78%{opacity:1;transform:scaleX(1)}92%,100%{opacity:0;transform:scaleX(1)}}
-@keyframes fr-right{0%,12%{opacity:1;transform:scaleY(0)}24%{opacity:1;transform:scaleY(1)}78%{opacity:1;transform:scaleY(1)}92%,100%{opacity:0;transform:scaleY(1)}}
-@keyframes fr-bottom{0%,24%{opacity:1;transform:scaleX(0)}36%{opacity:1;transform:scaleX(1)}78%{opacity:1;transform:scaleX(1)}92%,100%{opacity:0;transform:scaleX(1)}}
-@keyframes fr-left{0%,36%{opacity:1;transform:scaleY(0)}48%{opacity:1;transform:scaleY(1)}78%{opacity:1;transform:scaleY(1)}92%,100%{opacity:0;transform:scaleY(1)}}
-@media(prefers-reduced-motion:reduce){.frame i{animation:none;opacity:1}}
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto
+    }
 
-/* ─── Scanner Overlay ─── */
-@keyframes scanner-breathe{
-  0%,100%{opacity:0.5;transform:translate(-50%,-50%) scale(1)}
-  50%{opacity:0.9;transform:translate(-50%,-50%) scale(1.06)}
-}
-@keyframes scanner-line{
-  0%{top:0}
-  100%{top:100%}
-}
-.hero__scanner{
-  position:absolute;
-  width:72px;height:72px;
-  top:33%;right:32%;
-  transform:translate(-50%,-50%);
-  z-index:5;
-  animation:scanner-breathe 3s ease-in-out infinite;
-}
-.hero__scanner-corner{
-  position:absolute;
-  width:16px;height:16px;
-  border-color:var(--red);
-  border-style:solid;
-  border-width:0;
-}
-.hero__scanner-corner--tl{top:0;left:0;border-top-width:2px;border-left-width:2px}
-.hero__scanner-corner--tr{top:0;right:0;border-top-width:2px;border-right-width:2px}
-.hero__scanner-corner--bl{bottom:0;left:0;border-bottom-width:2px;border-left-width:2px}
-.hero__scanner-corner--br{bottom:0;right:0;border-bottom-width:2px;border-right-width:2px}
-.hero__scanner-line{
-  position:absolute;left:0;right:0;
-  height:1px;background:var(--red);opacity:0.5;
-  animation:scanner-line 2.5s ease-in-out infinite alternate;
-}
+    a {
+      color: inherit;
+      text-decoration: none
+    }
 
-/* ─── Scroll Reveal ─── */
-.reveal{opacity:0;transform:translateY(32px);transition:opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1)}
-.reveal.is-visible{opacity:1;transform:none}
-.reveal--delay-1{transition-delay:0.15s}
-.reveal--delay-2{transition-delay:0.3s}
-.reveal--left{transform:translateX(-40px) translateY(0)}
-.reveal--left.is-visible{transform:none}
-.reveal--right{transform:translateX(40px) translateY(0)}
-.reveal--right.is-visible{transform:none}
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 var(--side-pad)
+    }
 
-/* ════════════════════════════════════
+    .label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-light)
+    }
+
+    /* ─── Pixel Grid (static accents) ─── */
+    .pixel-grid {
+      display: grid;
+      gap: 3px
+    }
+
+    .pixel-grid--3x3 {
+      grid-template-columns: repeat(3, var(--px));
+      grid-template-rows: repeat(3, var(--px))
+    }
+
+    .pixel-grid--4x4 {
+      grid-template-columns: repeat(4, var(--px));
+      grid-template-rows: repeat(4, var(--px))
+    }
+
+    .px {
+      background: var(--red)
+    }
+
+    .px--white {
+      background: var(--white)
+    }
+
+    .px--light {
+      background: rgba(200, 16, 46, 0.25)
+    }
+
+    .px--empty {
+      background: transparent
+    }
+
+    /* ─── Animated Floating Pixels ─── */
+    @keyframes px-drift-up {
+      0% {
+        transform: translate(0, 0) scale(0);
+        opacity: 0
+      }
+
+      12% {
+        transform: translate(0, 0) scale(1);
+        opacity: 1
+      }
+
+      88% {
+        opacity: 0.8
+      }
+
+      100% {
+        transform: translate(var(--dx, 10px), var(--dy, -60px)) scale(0.4);
+        opacity: 0
+      }
+    }
+
+    @keyframes px-drift-diag {
+      0% {
+        transform: translate(0, 0) scale(0);
+        opacity: 0
+      }
+
+      15% {
+        transform: translate(2px, -4px) scale(1);
+        opacity: 0.9
+      }
+
+      85% {
+        opacity: 0.6
+      }
+
+      100% {
+        transform: translate(var(--dx, 30px), var(--dy, -50px)) scale(0.2);
+        opacity: 0
+      }
+    }
+
+    @keyframes px-pulse {
+
+      0%,
+      100% {
+        opacity: 0;
+        transform: scale(0)
+      }
+
+      20% {
+        opacity: 1;
+        transform: scale(1)
+      }
+
+      80% {
+        opacity: 0.7;
+        transform: scale(1)
+      }
+    }
+
+    .pixel-float {
+      position: absolute;
+      width: var(--size, 8px);
+      height: var(--size, 8px);
+      background: var(--color, var(--red));
+      animation: var(--anim, px-drift-up) var(--dur, 4s) var(--delay, 0s) infinite;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    /* ─── Animated outline frames (squares drawing themselves) ─── */
+    .frame {
+      position: absolute;
+      pointer-events: none;
+      z-index: 0;
+      --fc: rgba(200, 16, 46, 0.4);
+      --fd: 9s;
+      --fdelay: 0s
+    }
+
+    .frame i {
+      position: absolute;
+      background: var(--fc);
+      opacity: 0;
+      animation-duration: var(--fd);
+      animation-delay: var(--fdelay);
+      animation-iteration-count: infinite;
+      animation-timing-function: cubic-bezier(.65, 0, .35, 1)
+    }
+
+    .frame i:nth-child(1) {
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 1.5px;
+      transform-origin: left;
+      animation-name: fr-top
+    }
+
+    .frame i:nth-child(2) {
+      top: 0;
+      right: 0;
+      width: 1.5px;
+      height: 100%;
+      transform-origin: top;
+      animation-name: fr-right
+    }
+
+    .frame i:nth-child(3) {
+      bottom: 0;
+      right: 0;
+      width: 100%;
+      height: 1.5px;
+      transform-origin: right;
+      animation-name: fr-bottom
+    }
+
+    .frame i:nth-child(4) {
+      bottom: 0;
+      left: 0;
+      width: 1.5px;
+      height: 100%;
+      transform-origin: bottom;
+      animation-name: fr-left
+    }
+
+    @keyframes fr-top {
+      0% {
+        opacity: 1;
+        transform: scaleX(0)
+      }
+
+      12% {
+        opacity: 1;
+        transform: scaleX(1)
+      }
+
+      78% {
+        opacity: 1;
+        transform: scaleX(1)
+      }
+
+      92%,
+      100% {
+        opacity: 0;
+        transform: scaleX(1)
+      }
+    }
+
+    @keyframes fr-right {
+
+      0%,
+      12% {
+        opacity: 1;
+        transform: scaleY(0)
+      }
+
+      24% {
+        opacity: 1;
+        transform: scaleY(1)
+      }
+
+      78% {
+        opacity: 1;
+        transform: scaleY(1)
+      }
+
+      92%,
+      100% {
+        opacity: 0;
+        transform: scaleY(1)
+      }
+    }
+
+    @keyframes fr-bottom {
+
+      0%,
+      24% {
+        opacity: 1;
+        transform: scaleX(0)
+      }
+
+      36% {
+        opacity: 1;
+        transform: scaleX(1)
+      }
+
+      78% {
+        opacity: 1;
+        transform: scaleX(1)
+      }
+
+      92%,
+      100% {
+        opacity: 0;
+        transform: scaleX(1)
+      }
+    }
+
+    @keyframes fr-left {
+
+      0%,
+      36% {
+        opacity: 1;
+        transform: scaleY(0)
+      }
+
+      48% {
+        opacity: 1;
+        transform: scaleY(1)
+      }
+
+      78% {
+        opacity: 1;
+        transform: scaleY(1)
+      }
+
+      92%,
+      100% {
+        opacity: 0;
+        transform: scaleY(1)
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      .frame i {
+        animation: none;
+        opacity: 1
+      }
+    }
+
+    /* ─── Scanner Overlay ─── */
+    @keyframes scanner-breathe {
+
+      0%,
+      100% {
+        opacity: 0.5;
+        transform: translate(-50%, -50%) scale(1)
+      }
+
+      50% {
+        opacity: 0.9;
+        transform: translate(-50%, -50%) scale(1.06)
+      }
+    }
+
+    @keyframes scanner-line {
+      0% {
+        top: 0
+      }
+
+      100% {
+        top: 100%
+      }
+    }
+
+    .hero__scanner {
+      position: absolute;
+      width: 72px;
+      height: 72px;
+      top: 33%;
+      right: 32%;
+      transform: translate(-50%, -50%);
+      z-index: 5;
+      animation: scanner-breathe 3s ease-in-out infinite;
+    }
+
+    .hero__scanner-corner {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-color: var(--red);
+      border-style: solid;
+      border-width: 0;
+    }
+
+    .hero__scanner-corner--tl {
+      top: 0;
+      left: 0;
+      border-top-width: 2px;
+      border-left-width: 2px
+    }
+
+    .hero__scanner-corner--tr {
+      top: 0;
+      right: 0;
+      border-top-width: 2px;
+      border-right-width: 2px
+    }
+
+    .hero__scanner-corner--bl {
+      bottom: 0;
+      left: 0;
+      border-bottom-width: 2px;
+      border-left-width: 2px
+    }
+
+    .hero__scanner-corner--br {
+      bottom: 0;
+      right: 0;
+      border-bottom-width: 2px;
+      border-right-width: 2px
+    }
+
+    .hero__scanner-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: var(--red);
+      opacity: 0.5;
+      animation: scanner-line 2.5s ease-in-out infinite alternate;
+    }
+
+    /* ─── Scroll Reveal ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1)
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: none
+    }
+
+    .reveal--delay-1 {
+      transition-delay: 0.15s
+    }
+
+    .reveal--delay-2 {
+      transition-delay: 0.3s
+    }
+
+    .reveal--left {
+      transform: translateX(-40px) translateY(0)
+    }
+
+    .reveal--left.is-visible {
+      transform: none
+    }
+
+    .reveal--right {
+      transform: translateX(40px) translateY(0)
+    }
+
+    .reveal--right.is-visible {
+      transform: none
+    }
+
+    /* ════════════════════════════════════
    SECTION 1 — HERO (face-centered)
    ════════════════════════════════════ */
-.hero{
-  min-height:100vh;
-  display:flex;
-  flex-direction:column;
-  position:relative;
-  overflow:hidden;
-  background:var(--white);
-}
-.hero__topbar{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:28px var(--side-pad);
-  max-width:var(--max-w);
-  margin:0 auto;
-  width:100%;
-}
-.hero__topbar span{
-  font-size:0.68rem;
-  font-weight:600;
-  letter-spacing:0.18em;
-  text-transform:uppercase;
-  color:var(--text-light);
-}
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      background: var(--white);
+    }
 
-.hero__layout{
-  flex:1;
-  display:grid;
-  grid-template-columns:1fr minmax(320px, 580px);
-  gap:clamp(24px, 4vw, 60px);
-  align-items:center;
-  max-width:var(--max-w);
-  margin:0 auto;
-  padding:20px var(--side-pad) 60px;
-  width:100%;
-}
+    .hero__topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 28px var(--side-pad);
+      max-width: var(--max-w);
+      margin: 0 auto;
+      width: 100%;
+    }
 
-/* Left — headline + CTA */
-.hero__content{position:relative;z-index:2}
-.hero__year{
-  font-size:0.72rem;
-  font-weight:700;
-  letter-spacing:0.3em;
-  text-transform:uppercase;
-  color:var(--red);
-  display:flex;align-items:center;gap:12px;
-  margin-bottom:20px;
-}
-.hero__year::after{content:'';display:block;width:36px;height:2px;background:var(--red)}
-.hero__title{
-  font-size:clamp(2.4rem, 4.2vw, 3.8rem);
-  font-weight:800;
-  line-height:1.04;
-  letter-spacing:-0.03em;
-  color:var(--black);
-  margin-bottom:20px;
-}
-.hero__title span{display:block;white-space:nowrap}
-.hero__subtitle{
-  font-size:clamp(0.92rem, 1.1vw, 1.05rem);
-  line-height:1.7;
-  color:var(--text);
-  max-width:400px;
-  margin-bottom:36px;
-}
-.hero__cta{
-  display:inline-block;
-  background:var(--red);color:var(--white);
-  font-size:0.84rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;
-  padding:17px 40px;
-  border:none;cursor:pointer;
-  transition:background 0.2s, transform 0.15s;
-}
-.hero__cta:hover{background:var(--red-dark);transform:translateY(-2px)}
+    .hero__topbar span {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-light);
+    }
 
-/* Center — face */
-.hero__face{
-  position:relative;
-  display:flex;align-items:center;justify-content:center;
-}
-.hero__face-img{
-  position:relative;z-index:1;
-  width:100%;max-width:580px;
-}
+    .hero__layout {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr minmax(320px, 580px);
+      gap: clamp(24px, 4vw, 60px);
+      align-items: center;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 20px var(--side-pad) 60px;
+      width: 100%;
+    }
 
-/* ════════════════════════════════════
+    /* Left — headline + CTA */
+    .hero__content {
+      position: relative;
+      z-index: 2
+    }
+
+    .hero__year {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--red);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .hero__year::after {
+      content: '';
+      display: block;
+      width: 36px;
+      height: 2px;
+      background: var(--red)
+    }
+
+    .hero__title {
+      font-size: clamp(2.4rem, 4.2vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      color: var(--black);
+      margin-bottom: 20px;
+    }
+
+    .hero__title span {
+      display: block;
+      white-space: nowrap
+    }
+
+    .hero__subtitle {
+      font-size: clamp(0.92rem, 1.1vw, 1.05rem);
+      line-height: 1.7;
+      color: var(--text);
+      max-width: 400px;
+      margin-bottom: 36px;
+    }
+
+    .hero__cta {
+      display: inline-block;
+      background: var(--red);
+      color: var(--white);
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 17px 40px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .hero__cta:hover {
+      background: var(--red-dark);
+      transform: translateY(-2px)
+    }
+
+    /* Center — face */
+    .hero__face {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero__face-img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 580px;
+    }
+
+    /* ════════════════════════════════════
    SECTION 2 — CONTEXT (editorial)
    ════════════════════════════════════ */
-.context{
-  padding:clamp(80px, 10vw, 140px) 0;
-  background:var(--warm-bg);
-  position:relative;overflow:hidden;
-}
-.context .container{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:clamp(40px, 6vw, 80px);
-  align-items:center;
-}
-.context__content{position:relative;z-index:2}
-.context__accent{
-  display:flex;align-items:center;gap:14px;
-  margin-bottom:28px;
-}
-.context__headline{
-  font-size:clamp(2rem, 3.5vw, 3rem);
-  font-weight:800;line-height:1.08;letter-spacing:-0.02em;
-  color:var(--black);margin-bottom:28px;
-}
-.context__text{
-  font-size:1.02rem;line-height:1.75;color:var(--text);max-width:500px;
-}
+    .context {
+      padding: clamp(80px, 10vw, 140px) 0;
+      background: var(--warm-bg);
+      position: relative;
+      overflow: hidden;
+    }
 
-.context__visual{position:relative;overflow:visible}
-.context__img{
-  width:100%;height:620px;
-  object-fit:cover;object-position:center center;
-  position:relative;z-index:2;
-}
+    .context .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(40px, 6vw, 80px);
+      align-items: center;
+    }
 
-/* ════════════════════════════════════
+    .context__content {
+      position: relative;
+      z-index: 2
+    }
+
+    .context__accent {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .context__headline {
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--black);
+      margin-bottom: 28px;
+    }
+
+    .context__text {
+      font-size: 1.02rem;
+      line-height: 1.75;
+      color: var(--text);
+      max-width: 500px;
+    }
+
+    .context__visual {
+      position: relative;
+      overflow: visible
+    }
+
+    .context__img {
+      width: 100%;
+      height: 620px;
+      object-fit: cover;
+      object-position: center center;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ════════════════════════════════════
    SECTION 3 — REPORT (what's inside)
    ════════════════════════════════════ */
-.report{
-  padding:clamp(80px, 10vw, 140px) 0;
-  background:var(--black);color:var(--white);
-  position:relative;overflow:hidden;
-}
-.report .container{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  column-gap:clamp(48px, 7vw, 110px);
-  row-gap:clamp(48px, 6vw, 72px);
-  align-items:center;
-}
-.report__visual{position:relative;display:flex;justify-content:center}
-.report__mockup{
-  width:100%;display:block;
-  filter:drop-shadow(0 30px 60px rgba(0,0,0,0.3));
-}
+    .report {
+      padding: clamp(80px, 10vw, 140px) 0;
+      background: var(--black);
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
 
-/* ─── Mockup: Floating 3D + Light Scan + Interactive Mapping ─── */
-.mk3d{width:86%;max-width:520px;perspective:1100px;--amp:1;--rx:0deg;--ry:0deg}
-.mk3d__tilt{transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateY(var(--ry))}
-.mk3d__float{position:relative;transform-style:preserve-3d;animation:mk-float 9s ease-in-out infinite}
-@keyframes mk-float{
-  0%,100%{transform:translate3d(0,0,0) rotateX(0deg) rotateY(0deg) rotateZ(0deg)}
-  25%{transform:translate3d(0,calc(var(--amp)*-9px),calc(var(--amp)*12px)) rotateX(calc(var(--amp)*2deg)) rotateY(calc(var(--amp)*-3deg)) rotateZ(calc(var(--amp)*0.4deg))}
-  50%{transform:translate3d(0,calc(var(--amp)*-15px),calc(var(--amp)*22px)) rotateX(calc(var(--amp)*-1deg)) rotateY(calc(var(--amp)*2.5deg)) rotateZ(calc(var(--amp)*-0.3deg))}
-  75%{transform:translate3d(0,calc(var(--amp)*-6px),calc(var(--amp)*10px)) rotateX(calc(var(--amp)*-2deg)) rotateY(calc(var(--amp)*-1.5deg)) rotateZ(calc(var(--amp)*0.2deg))}
-}
-@media(hover:none){.mk3d{--amp:0.55}}
+    .report .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: clamp(48px, 7vw, 110px);
+      row-gap: clamp(48px, 6vw, 72px);
+      align-items: center;
+    }
 
-.mk3d__scan{
-  position:absolute;inset:0;pointer-events:none;display:none;
-  transform:translateZ(1px);
-  background:linear-gradient(105deg,transparent 0 41%,rgba(255,110,130,0.16) 46%,rgba(255,255,255,0.9) 50%,rgba(255,110,130,0.16) 54%,transparent 59% 100%);
-  background-size:300% 100%;background-repeat:no-repeat;background-position:80% 0;
-  -webkit-mask-image:url(img/mockup-1.png);mask-image:url(img/mockup-1.png);
-  -webkit-mask-size:100% 100%;mask-size:100% 100%;
-  -webkit-mask-source-type:luminance;mask-mode:luminance;
-  opacity:0.6;
-}
-@supports (mask-mode:luminance) or (-webkit-mask-source-type:luminance){
-  .mk3d__scan{display:block;animation:mk-scan 7.5s ease-in-out 1.2s infinite}
-}
-@keyframes mk-scan{0%,10%{background-position:80% 0}58%,100%{background-position:20% 0}}
+    .report__visual {
+      position: relative;
+      display: flex;
+      justify-content: center
+    }
 
-.mk3d__map{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;transform:translateZ(46px);--mm:rgba(255,255,255,0.62)}
-.mk3d__map *{fill:none;stroke:var(--mm);stroke-width:2.4}
-.mm-frame{opacity:0;stroke-width:3}
-.mm-link,.mm-lead{stroke-dasharray:1;stroke-dashoffset:1}
-.mm-link{stroke-opacity:0.35;stroke-width:2}
-.mm-lead{stroke-opacity:0.75}
-.mm-cross{opacity:0;stroke-width:2}
-.mm-ring{opacity:0;transform-box:fill-box;transform-origin:center;transition:transform 0.4s cubic-bezier(.16,1,.3,1);transform:scale(calc(1 + var(--near,0) * 0.9))}
-.mm-dot{fill:#fff;stroke:none;opacity:0;transform-box:fill-box;transform-origin:center}
-.mm-tag{fill:var(--mm);stroke:none;font:600 30px 'Inter',system-ui,sans-serif;letter-spacing:0.14em;opacity:0}
-.mm-hit{fill:transparent;stroke:none;pointer-events:all;cursor:crosshair}
-.mm-runner{fill:#C8102E;stroke:#fff;stroke-width:1.6;opacity:0}
+    .report__mockup {
+      width: 100%;
+      display: block;
+      filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.3));
+    }
 
-.is-mapped .mm-frame{animation:mm-fade 1s ease-out 0.2s forwards}
-.is-mapped .mm-link{animation:mm-draw 2.4s cubic-bezier(.65,0,.35,1) 1.2s forwards}
-.is-mapped .mm-lead{animation:mm-draw 1.2s cubic-bezier(.65,0,.35,1) forwards;animation-delay:calc(0.9s + var(--i) * 0.3s)}
-.is-mapped .mm-cross{animation:mm-fade 0.8s ease-out 2.6s forwards}
-.is-mapped .mm-ring{animation:mm-fade 0.6s ease-out forwards;animation-delay:calc(0.7s + var(--i) * 0.3s)}
-.is-mapped .mm-dot{animation:mm-pop 0.6s cubic-bezier(.16,1,.3,1) forwards,mm-breathe 3.8s ease-in-out infinite;animation-delay:calc(0.6s + var(--i) * 0.3s),calc(2s + var(--i) * 0.45s)}
-.is-mapped .mm-tag{animation:mm-fade 0.7s ease-out forwards;animation-delay:calc(1.6s + var(--i) * 0.3s)}
-.is-mapped .mm-runner{animation:mm-fade 0.6s ease-out 3.4s forwards}
-.mm-pt:hover .mm-ring{transform:scale(1.9)}
-.mm-pt:hover .mm-tag{fill:#fff}
-@keyframes mm-draw{to{stroke-dashoffset:0}}
-@keyframes mm-fade{to{opacity:1}}
-@keyframes mm-pop{0%{opacity:0;transform:scale(0)}100%{opacity:1;transform:scale(1)}}
-@keyframes mm-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.4)}}
-@media(prefers-reduced-motion:reduce){
-  .mk3d__float{animation:none}
-  .mk3d__tilt{transform:none}
-  .mk3d__scan{display:none!important}
-  .mk3d__map *{animation:none!important}
-  .mm-link,.mm-lead{stroke-dashoffset:0}
-  .mm-frame,.mm-cross,.mm-ring,.mm-dot,.mm-tag{opacity:1}
-}
+    /* ─── Mockup: Floating 3D + Light Scan + Interactive Mapping ─── */
+    .mk3d {
+      width: 86%;
+      max-width: 520px;
+      perspective: 1100px;
+      --amp: 1;
+      --rx: 0deg;
+      --ry: 0deg
+    }
 
-.report__content{position:relative;z-index:2}
-.report__accent{
-  display:flex;align-items:center;gap:14px;
-  margin-bottom:28px;
-}
-.report__headline{
-  font-size:clamp(2rem, 3.5vw, 2.8rem);
-  font-weight:800;line-height:1.08;letter-spacing:-0.02em;
-  margin-bottom:28px;
-}
-.report__text{
-  font-size:1rem;line-height:1.75;
-  color:rgba(255,255,255,0.72);
-  margin-bottom:36px;max-width:480px;
-}
-.report__stats{display:flex;flex-direction:column;margin-bottom:36px;border-top:1px solid rgba(255,255,255,0.14)}
-.stat{display:grid;grid-template-columns:112px 1fr;gap:24px;align-items:center;padding:20px 0;border-bottom:1px solid rgba(255,255,255,0.14)}
-.stat{transition:background 0.3s}
-.stat:hover{background:rgba(255,255,255,0.03)}
-.stat__num{font-size:clamp(2rem,3vw,2.6rem);font-weight:800;letter-spacing:-0.03em;line-height:1;color:var(--red);font-variant-numeric:tabular-nums;display:inline-block;transition:transform 0.35s cubic-bezier(0.16,1,0.3,1),color 0.3s}
-.stat:hover .stat__num{transform:translateX(6px);color:#E3162F}
-.stat__text{font-size:0.9rem;line-height:1.55;color:rgba(255,255,255,0.78)}
-.report__features{
-  grid-column:1 / -1;
-  display:grid;grid-template-columns:repeat(3,1fr);
-  gap:clamp(24px,4vw,64px);
-  padding-top:clamp(32px,4vw,48px);
-  border-top:1px solid rgba(255,255,255,0.14);
-}
-.feature{display:flex;flex-direction:column;align-items:center;text-align:center;gap:20px}
-.feature__text{font-size:0.92rem;line-height:1.65;color:rgba(255,255,255,0.72);max-width:330px}
-.blink-mark{width:12px;height:12px;background:var(--red);animation:blink-slow 3.6s ease-in-out infinite}
-@keyframes blink-slow{0%,100%{opacity:0.15}50%{opacity:1}}
-@media(prefers-reduced-motion:reduce){.blink-mark{animation:none}}
+    .mk3d__tilt {
+      transform-style: preserve-3d;
+      transform: rotateX(var(--rx)) rotateY(var(--ry))
+    }
 
-/* ════════════════════════════════════
+    .mk3d__float {
+      position: relative;
+      transform-style: preserve-3d;
+      animation: mk-float 9s ease-in-out infinite
+    }
+
+    @keyframes mk-float {
+
+      0%,
+      100% {
+        transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg)
+      }
+
+      25% {
+        transform: translate3d(0, calc(var(--amp)*-9px), calc(var(--amp)*12px)) rotateX(calc(var(--amp)*2deg)) rotateY(calc(var(--amp)*-3deg)) rotateZ(calc(var(--amp)*0.4deg))
+      }
+
+      50% {
+        transform: translate3d(0, calc(var(--amp)*-15px), calc(var(--amp)*22px)) rotateX(calc(var(--amp)*-1deg)) rotateY(calc(var(--amp)*2.5deg)) rotateZ(calc(var(--amp)*-0.3deg))
+      }
+
+      75% {
+        transform: translate3d(0, calc(var(--amp)*-6px), calc(var(--amp)*10px)) rotateX(calc(var(--amp)*-2deg)) rotateY(calc(var(--amp)*-1.5deg)) rotateZ(calc(var(--amp)*0.2deg))
+      }
+    }
+
+    @media(hover:none) {
+      .mk3d {
+        --amp: 0.55
+      }
+    }
+
+    .mk3d__scan {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: none;
+      transform: translateZ(1px);
+      background: linear-gradient(105deg, transparent 0 41%, rgba(255, 110, 130, 0.16) 46%, rgba(255, 255, 255, 0.9) 50%, rgba(255, 110, 130, 0.16) 54%, transparent 59% 100%);
+      background-size: 300% 100%;
+      background-repeat: no-repeat;
+      background-position: 80% 0;
+      -webkit-mask-image: url(img/mockup-1.png);
+      mask-image: url(img/mockup-1.png);
+      -webkit-mask-size: 100% 100%;
+      mask-size: 100% 100%;
+      -webkit-mask-source-type: luminance;
+      mask-mode: luminance;
+      opacity: 0.6;
+    }
+
+    @supports (mask-mode:luminance) or (-webkit-mask-source-type:luminance) {
+      .mk3d__scan {
+        display: block;
+        animation: mk-scan 7.5s ease-in-out 1.2s infinite
+      }
+    }
+
+    @keyframes mk-scan {
+
+      0%,
+      10% {
+        background-position: 80% 0
+      }
+
+      58%,
+      100% {
+        background-position: 20% 0
+      }
+    }
+
+    .mk3d__map {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+      transform: translateZ(46px);
+      --mm: rgba(255, 255, 255, 0.62)
+    }
+
+    .mk3d__map * {
+      fill: none;
+      stroke: var(--mm);
+      stroke-width: 2.4
+    }
+
+    .mm-frame {
+      opacity: 0;
+      stroke-width: 3
+    }
+
+    .mm-link,
+    .mm-lead {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1
+    }
+
+    .mm-link {
+      stroke-opacity: 0.35;
+      stroke-width: 2
+    }
+
+    .mm-lead {
+      stroke-opacity: 0.75
+    }
+
+    .mm-cross {
+      opacity: 0;
+      stroke-width: 2
+    }
+
+    .mm-ring {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform 0.4s cubic-bezier(.16, 1, .3, 1);
+      transform: scale(calc(1 + var(--near, 0) * 0.9))
+    }
+
+    .mm-dot {
+      fill: #fff;
+      stroke: none;
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center
+    }
+
+    .mm-tag {
+      fill: var(--mm);
+      stroke: none;
+      font: 600 30px 'Inter', system-ui, sans-serif;
+      letter-spacing: 0.14em;
+      opacity: 0
+    }
+
+    .mm-hit {
+      fill: transparent;
+      stroke: none;
+      pointer-events: all;
+      cursor: crosshair
+    }
+
+    .mm-runner {
+      fill: #C8102E;
+      stroke: #fff;
+      stroke-width: 1.6;
+      opacity: 0
+    }
+
+    .is-mapped .mm-frame {
+      animation: mm-fade 1s ease-out 0.2s forwards
+    }
+
+    .is-mapped .mm-link {
+      animation: mm-draw 2.4s cubic-bezier(.65, 0, .35, 1) 1.2s forwards
+    }
+
+    .is-mapped .mm-lead {
+      animation: mm-draw 1.2s cubic-bezier(.65, 0, .35, 1) forwards;
+      animation-delay: calc(0.9s + var(--i) * 0.3s)
+    }
+
+    .is-mapped .mm-cross {
+      animation: mm-fade 0.8s ease-out 2.6s forwards
+    }
+
+    .is-mapped .mm-ring {
+      animation: mm-fade 0.6s ease-out forwards;
+      animation-delay: calc(0.7s + var(--i) * 0.3s)
+    }
+
+    .is-mapped .mm-dot {
+      animation: mm-pop 0.6s cubic-bezier(.16, 1, .3, 1) forwards, mm-breathe 3.8s ease-in-out infinite;
+      animation-delay: calc(0.6s + var(--i) * 0.3s), calc(2s + var(--i) * 0.45s)
+    }
+
+    .is-mapped .mm-tag {
+      animation: mm-fade 0.7s ease-out forwards;
+      animation-delay: calc(1.6s + var(--i) * 0.3s)
+    }
+
+    .is-mapped .mm-runner {
+      animation: mm-fade 0.6s ease-out 3.4s forwards
+    }
+
+    .mm-pt:hover .mm-ring {
+      transform: scale(1.9)
+    }
+
+    .mm-pt:hover .mm-tag {
+      fill: #fff
+    }
+
+    @keyframes mm-draw {
+      to {
+        stroke-dashoffset: 0
+      }
+    }
+
+    @keyframes mm-fade {
+      to {
+        opacity: 1
+      }
+    }
+
+    @keyframes mm-pop {
+      0% {
+        opacity: 0;
+        transform: scale(0)
+      }
+
+      100% {
+        opacity: 1;
+        transform: scale(1)
+      }
+    }
+
+    @keyframes mm-breathe {
+
+      0%,
+      100% {
+        transform: scale(1)
+      }
+
+      50% {
+        transform: scale(1.4)
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      .mk3d__float {
+        animation: none
+      }
+
+      .mk3d__tilt {
+        transform: none
+      }
+
+      .mk3d__scan {
+        display: none !important
+      }
+
+      .mk3d__map * {
+        animation: none !important
+      }
+
+      .mm-link,
+      .mm-lead {
+        stroke-dashoffset: 0
+      }
+
+      .mm-frame,
+      .mm-cross,
+      .mm-ring,
+      .mm-dot,
+      .mm-tag {
+        opacity: 1
+      }
+    }
+
+    .report__content {
+      position: relative;
+      z-index: 2
+    }
+
+    .report__accent {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .report__headline {
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin-bottom: 28px;
+    }
+
+    .report__text {
+      font-size: 1rem;
+      line-height: 1.75;
+      color: rgba(255, 255, 255, 0.72);
+      margin-bottom: 36px;
+      max-width: 480px;
+    }
+
+    .report__stats {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 36px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14)
+    }
+
+    .stat {
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      gap: 24px;
+      align-items: center;
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14)
+    }
+
+    .stat {
+      transition: background 0.3s
+    }
+
+    .stat:hover {
+      background: rgba(255, 255, 255, 0.03)
+    }
+
+    .stat__num {
+      font-size: clamp(2rem, 3vw, 2.6rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      color: var(--red);
+      font-variant-numeric: tabular-nums;
+      display: inline-block;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s
+    }
+
+    .stat:hover .stat__num {
+      transform: translateX(6px);
+      color: #E3162F
+    }
+
+    .stat__text {
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.78)
+    }
+
+    .report__features {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(24px, 4vw, 64px);
+      padding-top: clamp(32px, 4vw, 48px);
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .feature {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 20px
+    }
+
+    .feature__text {
+      font-size: 0.92rem;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.72);
+      max-width: 330px
+    }
+
+    .blink-mark {
+      width: 12px;
+      height: 12px;
+      background: var(--red);
+      animation: blink-slow 3.6s ease-in-out infinite
+    }
+
+    @keyframes blink-slow {
+
+      0%,
+      100% {
+        opacity: 0.15
+      }
+
+      50% {
+        opacity: 1
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      .blink-mark {
+        animation: none
+      }
+    }
+
+    /* ════════════════════════════════════
    SECTION 4 — LEAD GEN
    ════════════════════════════════════ */
-.leadgen{
-  background:var(--warm-bg);
-  position:relative;overflow:hidden;
-}
-.leadgen__grid{
-  display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-  min-height:900px;
-}
-.leadgen__visual{position:relative;overflow:hidden}
-.leadgen__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+    .leadgen {
+      background: var(--warm-bg);
+      position: relative;
+      overflow: hidden;
+    }
 
-/* ─── Mapeamento facial (somente foto do procedimento) ─── */
-.facemap{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:hidden;--fm:rgba(255,255,255,0.92)}
-.facemap *{fill:none;stroke:var(--fm);stroke-width:0.9}
-.fm-line,.fm-guide,.fm-box{stroke-dasharray:1;stroke-dashoffset:1}
-.fm-line{stroke-width:0.8;stroke-opacity:0.8}
-.fm-guide{stroke-width:0.7;stroke-opacity:0.5}
-.fm-corner{stroke-width:1.6;opacity:0}
-.fm-cross{stroke-width:1;opacity:0}
-.fm-dot{fill:var(--fm);stroke:none;opacity:0;transform-box:fill-box;transform-origin:center}
-.fm-ring{opacity:0;transform-box:fill-box;transform-origin:center;stroke-width:1}
-.fm-tag{fill:var(--fm);stroke:none;font:600 13px 'Inter',system-ui,sans-serif;letter-spacing:0.12em;opacity:0;transition:opacity 0.4s}
-.fm-hit{fill:transparent;stroke:none;pointer-events:all;cursor:crosshair}
-.fm-runner{fill:#fff;stroke:var(--fm);stroke-width:1;opacity:0}
+    .leadgen__grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      min-height: 900px;
+    }
 
-.is-mapped .fm-box{animation:fm-draw 1.4s cubic-bezier(.65,0,.35,1) forwards;animation-delay:calc(0.3s + var(--i) * 0.35s)}
-.is-mapped .fm-line{animation:fm-draw 2s cubic-bezier(.65,0,.35,1) 1.2s forwards}
-.is-mapped .fm-line--2{animation-delay:1.8s}
-.is-mapped .fm-guide{animation:fm-draw 1.2s ease-out 1.6s forwards}
-.is-mapped .fm-guide--2{animation-delay:2.2s}
-.is-mapped .fm-corner{animation:fm-fade 0.6s ease-out forwards;animation-delay:calc(1.4s + var(--i) * 0.35s)}
-.is-mapped .fm-dot{animation:fm-pop 0.6s cubic-bezier(.16,1,.3,1) forwards,fm-breathe 3.6s ease-in-out infinite;animation-delay:calc(1.1s + var(--i) * 0.35s),calc(2s + var(--i) * 0.35s)}
-.is-mapped .fm-ring{animation:fm-fade 0.6s ease-out forwards;animation-delay:calc(1.2s + var(--i) * 0.35s)}
-.is-mapped .fm-tag{opacity:0.75;transition-delay:calc(1.5s + var(--i) * 0.35s)}
-.is-mapped .fm-cross{animation:fm-fade 0.8s ease-out 2.4s forwards}
-.is-mapped .fm-runner{animation:fm-fade 0.6s ease-out 3.2s forwards}
+    .leadgen__visual {
+      position: relative;
+      overflow: hidden
+    }
 
-.fm-box,.fm-ring,.fm-corner{transition:transform 0.45s cubic-bezier(.16,1,.3,1),stroke-width 0.3s}
-.fm-box,.fm-corner{transform-box:fill-box;transform-origin:center}
-.fm-zone:hover .fm-box,.fm-zone:hover .fm-corner{transform:scale(1.05)}
-.fm-zone:hover .fm-box{stroke-width:1.4}
-.fm-zone:hover .fm-ring{transform:scale(1.7)}
-.fm-zone:hover .fm-tag,.is-mapped .fm-zone:hover .fm-tag{opacity:1;transition-delay:0s}
+    .leadgen__img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block
+    }
 
-@keyframes fm-draw{to{stroke-dashoffset:0}}
-@keyframes fm-fade{to{opacity:1}}
-@keyframes fm-pop{0%{opacity:0;transform:scale(0)}100%{opacity:1;transform:scale(1)}}
-@keyframes fm-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.5)}}
-@media(prefers-reduced-motion:reduce){
-  .facemap *{animation:none!important}
-  .fm-line,.fm-guide,.fm-box{stroke-dashoffset:0}
-  .fm-corner,.fm-cross,.fm-dot,.fm-ring,.fm-tag{opacity:1}
-}
-.leadgen__content{
-  padding:clamp(60px, 8vw, 100px) clamp(40px, 5vw, 80px);
-  display:flex;flex-direction:column;justify-content:center;
-}
-.leadgen__accent{
-  display:flex;align-items:center;gap:14px;
-  margin-bottom:24px;
-}
-.leadgen__title{
-  font-size:clamp(2rem, 3.5vw, 2.8rem);
-  font-weight:800;letter-spacing:-0.02em;line-height:1.1;
-  color:var(--black);margin-bottom:12px;
-}
-.leadgen__subtitle{
-  font-size:1rem;color:var(--text-light);margin-bottom:40px;
-}
+    /* ─── Mapeamento facial (somente foto do procedimento) ─── */
+    .facemap {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+      --fm: rgba(255, 255, 255, 0.92)
+    }
 
-/* Form */
-.form__group{margin-bottom:20px}
-.form__label{
-  display:block;font-size:0.78rem;font-weight:600;
-  letter-spacing:0.05em;text-transform:uppercase;
-  color:var(--text-light);margin-bottom:8px;
-}
-.form__input,.form__select{
-  width:100%;padding:14px 16px;font-family:inherit;font-size:0.95rem;
-  color:var(--text);background:var(--white);border:1px solid #DDD;
-  outline:none;transition:border-color 0.2s;
-}
-.form__input:focus,.form__select:focus{border-color:var(--black)}
-.form__select{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23999' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
-.form__radio-group{display:flex;gap:16px;flex-wrap:wrap}
-.form__radio{display:flex;align-items:center;gap:8px;font-size:0.9rem;cursor:pointer}
-.form__radio input{accent-color:var(--red)}
-.form__checkbox{
-  display:flex;align-items:flex-start;gap:10px;
-  font-size:0.82rem;line-height:1.5;color:var(--text-light);
-  margin-top:24px;margin-bottom:28px;cursor:pointer;
-}
-.form__checkbox input{margin-top:3px;accent-color:var(--red);flex-shrink:0}
-.form__checkbox a{color:var(--red);text-decoration:underline}
-.form__submit{
-  display:inline-flex;align-items:center;justify-content:center;gap:12px;
-  background:var(--red);color:var(--white);font-family:inherit;
-  font-size:0.95rem;font-weight:600;letter-spacing:0.02em;
-  padding:18px 48px;border:none;cursor:pointer;
-  transition:background 0.2s, transform 0.15s;width:100%;
-}
-.form__submit:hover{background:var(--red-dark);transform:translateY(-1px)}
-.form__submit svg{width:16px;height:16px;flex-shrink:0}
-.form__micro{font-size:0.75rem;color:var(--text-light);line-height:1.6;margin-top:16px}
+    .facemap * {
+      fill: none;
+      stroke: var(--fm);
+      stroke-width: 0.9
+    }
 
-/* ════════════════════════════════════
+    .fm-line,
+    .fm-guide,
+    .fm-box {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1
+    }
+
+    .fm-line {
+      stroke-width: 0.8;
+      stroke-opacity: 0.8
+    }
+
+    .fm-guide {
+      stroke-width: 0.7;
+      stroke-opacity: 0.5
+    }
+
+    .fm-corner {
+      stroke-width: 1.6;
+      opacity: 0
+    }
+
+    .fm-cross {
+      stroke-width: 1;
+      opacity: 0
+    }
+
+    .fm-dot {
+      fill: var(--fm);
+      stroke: none;
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center
+    }
+
+    .fm-ring {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+      stroke-width: 1
+    }
+
+    .fm-tag {
+      fill: var(--fm);
+      stroke: none;
+      font: 600 13px 'Inter', system-ui, sans-serif;
+      letter-spacing: 0.12em;
+      opacity: 0;
+      transition: opacity 0.4s
+    }
+
+    .fm-hit {
+      fill: transparent;
+      stroke: none;
+      pointer-events: all;
+      cursor: crosshair
+    }
+
+    .fm-runner {
+      fill: #fff;
+      stroke: var(--fm);
+      stroke-width: 1;
+      opacity: 0
+    }
+
+    .is-mapped .fm-box {
+      animation: fm-draw 1.4s cubic-bezier(.65, 0, .35, 1) forwards;
+      animation-delay: calc(0.3s + var(--i) * 0.35s)
+    }
+
+    .is-mapped .fm-line {
+      animation: fm-draw 2s cubic-bezier(.65, 0, .35, 1) 1.2s forwards
+    }
+
+    .is-mapped .fm-line--2 {
+      animation-delay: 1.8s
+    }
+
+    .is-mapped .fm-guide {
+      animation: fm-draw 1.2s ease-out 1.6s forwards
+    }
+
+    .is-mapped .fm-guide--2 {
+      animation-delay: 2.2s
+    }
+
+    .is-mapped .fm-corner {
+      animation: fm-fade 0.6s ease-out forwards;
+      animation-delay: calc(1.4s + var(--i) * 0.35s)
+    }
+
+    .is-mapped .fm-dot {
+      animation: fm-pop 0.6s cubic-bezier(.16, 1, .3, 1) forwards, fm-breathe 3.6s ease-in-out infinite;
+      animation-delay: calc(1.1s + var(--i) * 0.35s), calc(2s + var(--i) * 0.35s)
+    }
+
+    .is-mapped .fm-ring {
+      animation: fm-fade 0.6s ease-out forwards;
+      animation-delay: calc(1.2s + var(--i) * 0.35s)
+    }
+
+    .is-mapped .fm-tag {
+      opacity: 0.75;
+      transition-delay: calc(1.5s + var(--i) * 0.35s)
+    }
+
+    .is-mapped .fm-cross {
+      animation: fm-fade 0.8s ease-out 2.4s forwards
+    }
+
+    .is-mapped .fm-runner {
+      animation: fm-fade 0.6s ease-out 3.2s forwards
+    }
+
+    .fm-box,
+    .fm-ring,
+    .fm-corner {
+      transition: transform 0.45s cubic-bezier(.16, 1, .3, 1), stroke-width 0.3s
+    }
+
+    .fm-box,
+    .fm-corner {
+      transform-box: fill-box;
+      transform-origin: center
+    }
+
+    .fm-zone:hover .fm-box,
+    .fm-zone:hover .fm-corner {
+      transform: scale(1.05)
+    }
+
+    .fm-zone:hover .fm-box {
+      stroke-width: 1.4
+    }
+
+    .fm-zone:hover .fm-ring {
+      transform: scale(1.7)
+    }
+
+    .fm-zone:hover .fm-tag,
+    .is-mapped .fm-zone:hover .fm-tag {
+      opacity: 1;
+      transition-delay: 0s
+    }
+
+    @keyframes fm-draw {
+      to {
+        stroke-dashoffset: 0
+      }
+    }
+
+    @keyframes fm-fade {
+      to {
+        opacity: 1
+      }
+    }
+
+    @keyframes fm-pop {
+      0% {
+        opacity: 0;
+        transform: scale(0)
+      }
+
+      100% {
+        opacity: 1;
+        transform: scale(1)
+      }
+    }
+
+    @keyframes fm-breathe {
+
+      0%,
+      100% {
+        transform: scale(1)
+      }
+
+      50% {
+        transform: scale(1.5)
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      .facemap * {
+        animation: none !important
+      }
+
+      .fm-line,
+      .fm-guide,
+      .fm-box {
+        stroke-dashoffset: 0
+      }
+
+      .fm-corner,
+      .fm-cross,
+      .fm-dot,
+      .fm-ring,
+      .fm-tag {
+        opacity: 1
+      }
+    }
+
+    .leadgen__content {
+      padding: clamp(60px, 8vw, 100px) clamp(40px, 5vw, 80px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .leadgen__accent {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .leadgen__title {
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: var(--black);
+      margin-bottom: 12px;
+    }
+
+    .leadgen__subtitle {
+      font-size: 1rem;
+      color: var(--text-light);
+      margin-bottom: 40px;
+    }
+
+    /* Form */
+    .form__group {
+      margin-bottom: 20px
+    }
+
+    .form__label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      margin-bottom: 8px;
+    }
+
+    .form__input,
+    .form__select {
+      width: 100%;
+      padding: 14px 16px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: var(--white);
+      border: 1px solid #DDD;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form__input:focus,
+    .form__select:focus {
+      border-color: var(--black)
+    }
+
+    .form__select {
+      appearance: none;
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23999' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 16px center
+    }
+
+    .form__radio-group {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap
+    }
+
+    .form__radio {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      cursor: pointer
+    }
+
+    .form__radio input {
+      accent-color: var(--red)
+    }
+
+    .form__checkbox {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: var(--text-light);
+      margin-top: 24px;
+      margin-bottom: 28px;
+      cursor: pointer;
+    }
+
+    .form__checkbox input {
+      margin-top: 3px;
+      accent-color: var(--red);
+      flex-shrink: 0
+    }
+
+    .form__checkbox a {
+      color: var(--red);
+      text-decoration: underline
+    }
+
+    .form__submit {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: var(--red);
+      color: var(--white);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      padding: 18px 48px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      width: 100%;
+    }
+
+    .form__submit:hover {
+      background: var(--red-dark);
+      transform: translateY(-1px)
+    }
+
+    .form__submit svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0
+    }
+
+    .form__success {
+      font-size: 0.9rem;
+      color: var(--text);
+      line-height: 1.6;
+      margin-top: 16px
+    }
+
+    .form__success a {
+      color: var(--red);
+      text-decoration: underline
+    }
+
+    .form__micro {
+      font-size: 0.75rem;
+      color: var(--text-light);
+      line-height: 1.6;
+      margin-top: 16px
+    }
+
+    /* ════════════════════════════════════
    FOOTER
    ════════════════════════════════════ */
-.footer{background:var(--black);color:rgba(255,255,255,0.5);padding:48px 0}
-.footer .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
-.footer__text{font-size:0.82rem;line-height:1.6}
-.footer__links{display:flex;gap:24px}
-.footer__link{font-size:0.8rem;font-weight:500;letter-spacing:0.05em;text-transform:uppercase;color:rgba(255,255,255,0.5);transition:color 0.2s}
-.footer__link:hover{color:var(--white)}
+    .footer {
+      background: var(--black);
+      color: rgba(255, 255, 255, 0.5);
+      padding: 48px 0
+    }
 
-/* ════════════════════════════════════
+    .footer .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px
+    }
+
+    .footer__text {
+      font-size: 0.82rem;
+      line-height: 1.6
+    }
+
+    .footer__links {
+      display: flex;
+      gap: 24px
+    }
+
+    .footer__link {
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.5);
+      transition: color 0.2s
+    }
+
+    .footer__link:hover {
+      color: var(--white)
+    }
+
+    /* ════════════════════════════════════
    RESPONSIVE
    ════════════════════════════════════ */
-@media(max-width:1080px){
-  .hero__layout{
-    grid-template-columns:1fr 1fr;
-  }
-  .hero__scanner{width:60px;height:60px}
-}
-@media(max-width:900px){
-  .hero__layout{grid-template-columns:1fr;text-align:center}
-  .hero__content{order:2}
-  .hero__face{order:1;max-width:420px;margin:0 auto}
-  .hero__year{justify-content:center}
-  .hero__subtitle{margin:0 auto 36px}
-  .hero__scanner{width:56px;height:56px;right:28%}
+    @media(max-width:1080px) {
+      .hero__layout {
+        grid-template-columns: 1fr 1fr;
+      }
 
-  .context .container{grid-template-columns:1fr;gap:40px}
-  .context__visual{order:-1}
-  .context__img{height:420px}
+      .hero__scanner {
+        width: 60px;
+        height: 60px
+      }
+    }
 
-  .report .container{grid-template-columns:1fr;gap:40px}
-  .report__visual{order:-1;max-width:560px;margin:0 auto}
-  .mk3d{width:100%;max-width:560px}
-  .report__features{grid-template-columns:1fr;gap:36px}
+    @media(max-width:900px) {
+      .hero__layout {
+        grid-template-columns: 1fr;
+        text-align: center
+      }
 
-  .leadgen__grid{grid-template-columns:1fr;min-height:auto}
-  .leadgen__visual{height:520px}
-  .leadgen__content{padding:60px var(--side-pad)}
+      .hero__content {
+        order: 2
+      }
 
-  .footer .container{flex-direction:column;text-align:center}
-}
-@media(max-width:600px){
-  .hero__title{font-size:2rem}
-  .hero__title span{white-space:normal}
-  .context__headline{font-size:1.8rem}
-  .report__headline{font-size:1.8rem}
-  .leadgen__title{font-size:1.8rem}
-  .context__img{height:320px}
-  .leadgen__visual{height:420px}
-  .stat{grid-template-columns:84px 1fr;gap:14px}
-  .hero__scanner{width:48px;height:48px;top:30%;right:26%}
-  .pixel-float{display:none}
-}
-</style>
+      .hero__face {
+        order: 1;
+        max-width: 420px;
+        margin: 0 auto
+      }
+
+      .hero__year {
+        justify-content: center
+      }
+
+      .hero__subtitle {
+        margin: 0 auto 36px
+      }
+
+      .hero__scanner {
+        width: 56px;
+        height: 56px;
+        right: 28%
+      }
+
+      .context .container {
+        grid-template-columns: 1fr;
+        gap: 40px
+      }
+
+      .context__visual {
+        order: -1
+      }
+
+      .context__img {
+        height: 420px
+      }
+
+      .report .container {
+        grid-template-columns: 1fr;
+        gap: 40px
+      }
+
+      .report__visual {
+        order: -1;
+        max-width: 560px;
+        margin: 0 auto
+      }
+
+      .mk3d {
+        width: 100%;
+        max-width: 560px
+      }
+
+      .report__features {
+        grid-template-columns: 1fr;
+        gap: 36px
+      }
+
+      .leadgen__grid {
+        grid-template-columns: 1fr;
+        min-height: auto
+      }
+
+      .leadgen__visual {
+        height: 520px
+      }
+
+      .leadgen__content {
+        padding: 60px var(--side-pad)
+      }
+
+      .footer .container {
+        flex-direction: column;
+        text-align: center
+      }
+    }
+
+    @media(max-width:600px) {
+      .hero__title {
+        font-size: 2rem
+      }
+
+      .hero__title span {
+        white-space: normal
+      }
+
+      .context__headline {
+        font-size: 1.8rem
+      }
+
+      .report__headline {
+        font-size: 1.8rem
+      }
+
+      .leadgen__title {
+        font-size: 1.8rem
+      }
+
+      .context__img {
+        height: 320px
+      }
+
+      .leadgen__visual {
+        height: 420px
+      }
+
+      .stat {
+        grid-template-columns: 84px 1fr;
+        gap: 14px
+      }
+
+      .hero__scanner {
+        width: 48px;
+        height: 48px;
+        top: 30%;
+        right: 26%
+      }
+
+      .pixel-float {
+        display: none
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-<!-- ══════════════════════════════════════════
+  <!-- ══════════════════════════════════════════
      SECTION 1 — HERO (face-centered)
      ══════════════════════════════════════════ -->
-<section class="hero">
-  <div class="hero__topbar">
-    <span>Academia da Independência</span>
-    <span>Futurologia da Beauty Economy 2027</span>
-  </div>
-
-  <div class="hero__layout">
-    <!-- Left: headline + CTA -->
-    <div class="hero__content">
-      <p class="hero__year">Academia da Independência apresenta</p>
-      <h1 class="hero__title">
-        <span>Futurologia da</span>
-        <span>Beauty Economy</span>
-        <span>2027</span>
-      </h1>
-      <p class="hero__subtitle">O primeiro relatório de tendências de negócio da harmonização no Brasil. Seis tendências, três forças e as apostas da Academia para 2027. Gratuito, direto no seu e-mail.</p>
-      <a href="#formulario" class="hero__cta">Quero o relatório 2027</a>
+  <section class="hero">
+    <div class="hero__topbar">
+      <span>Academia da Independência</span>
+      <span>Futurologia da Beauty Economy 2027</span>
     </div>
 
-    <!-- Right: face photo (large) -->
-    <div class="hero__face">
-      <!-- Scanner overlay on right eye -->
-      <div class="hero__scanner">
-        <span class="hero__scanner-corner hero__scanner-corner--tl"></span>
-        <span class="hero__scanner-corner hero__scanner-corner--tr"></span>
-        <span class="hero__scanner-corner hero__scanner-corner--bl"></span>
-        <span class="hero__scanner-corner hero__scanner-corner--br"></span>
-        <span class="hero__scanner-line"></span>
+    <div class="hero__layout">
+      <!-- Left: headline + CTA -->
+      <div class="hero__content">
+        <p class="hero__year">Academia da Independência apresenta</p>
+        <h1 class="hero__title">
+          <span>Futurologia da</span>
+          <span>Beauty Economy</span>
+          <span>2027</span>
+        </h1>
+        <p class="hero__subtitle">O primeiro relatório de tendências de negócio da harmonização no Brasil. Seis tendências, três forças e as apostas da Academia para 2027. Gratuito, para baixar na hora.</p>
+        <a href="#formulario" class="hero__cta">Quero o relatório 2027</a>
       </div>
-      <div class="frame" style="top:-3%;right:-4%;width:66%;height:70%"><i></i><i></i><i></i><i></i></div>
-      <div class="frame" style="bottom:-3%;left:-3%;width:44%;height:40%;--fdelay:-4.5s"><i></i><i></i><i></i><i></i></div>
-      <!-- Animated floating pixels -->
-      <span class="pixel-float" style="--size:8px;--dx:15px;--dy:-55px;--dur:3.8s;--delay:0s;top:20%;left:8%"></span>
-      <span class="pixel-float" style="--size:6px;--dx:-12px;--dy:-40px;--dur:4.2s;--delay:0.6s;top:55%;left:3%"></span>
-      <span class="pixel-float" style="--size:10px;--dx:20px;--dy:-65px;--dur:5s;--delay:1.2s;top:70%;right:5%"></span>
-      <span class="pixel-float" style="--size:5px;--dx:-8px;--dy:-35px;--dur:3.5s;--delay:1.8s;top:40%;right:2%"></span>
-      <span class="pixel-float" style="--size:7px;--dx:10px;--dy:-50px;--dur:4.6s;--delay:2.4s;top:85%;left:15%"></span>
-      <span class="pixel-float" style="--size:9px;--dx:-18px;--dy:-45px;--dur:3.2s;--delay:0.3s;--anim:px-drift-diag;top:15%;right:10%"></span>
-      <span class="pixel-float" style="--size:6px;--dx:14px;--dy:-58px;--dur:4.8s;--delay:1.5s;--anim:px-drift-diag;top:60%;left:10%"></span>
-      <span class="pixel-float" style="--size:4px;--dx:-6px;--dy:-30px;--dur:3s;--delay:2.1s;--anim:px-pulse;top:30%;left:0%"></span>
-      <span class="pixel-float" style="--size:7px;--dx:12px;--dy:-42px;--dur:5.2s;--delay:0.9s;--anim:px-pulse;top:75%;right:8%"></span>
-      <img src="img/foto-lp-1.png" alt="Qualidade de pele — a nova porta de entrada da estética" class="hero__face-img">
-    </div>
-  </div>
-</section>
 
-<!-- ══════════════════════════════════════════
+      <!-- Right: face photo (large) -->
+      <div class="hero__face">
+        <!-- Scanner overlay on right eye -->
+        <div class="hero__scanner">
+          <span class="hero__scanner-corner hero__scanner-corner--tl"></span>
+          <span class="hero__scanner-corner hero__scanner-corner--tr"></span>
+          <span class="hero__scanner-corner hero__scanner-corner--bl"></span>
+          <span class="hero__scanner-corner hero__scanner-corner--br"></span>
+          <span class="hero__scanner-line"></span>
+        </div>
+        <div class="frame" style="top:-3%;right:-4%;width:66%;height:70%"><i></i><i></i><i></i><i></i></div>
+        <div class="frame" style="bottom:-3%;left:-3%;width:44%;height:40%;--fdelay:-4.5s"><i></i><i></i><i></i><i></i></div>
+        <!-- Animated floating pixels -->
+        <span class="pixel-float" style="--size:8px;--dx:15px;--dy:-55px;--dur:3.8s;--delay:0s;top:20%;left:8%"></span>
+        <span class="pixel-float" style="--size:6px;--dx:-12px;--dy:-40px;--dur:4.2s;--delay:0.6s;top:55%;left:3%"></span>
+        <span class="pixel-float" style="--size:10px;--dx:20px;--dy:-65px;--dur:5s;--delay:1.2s;top:70%;right:5%"></span>
+        <span class="pixel-float" style="--size:5px;--dx:-8px;--dy:-35px;--dur:3.5s;--delay:1.8s;top:40%;right:2%"></span>
+        <span class="pixel-float" style="--size:7px;--dx:10px;--dy:-50px;--dur:4.6s;--delay:2.4s;top:85%;left:15%"></span>
+        <span class="pixel-float" style="--size:9px;--dx:-18px;--dy:-45px;--dur:3.2s;--delay:0.3s;--anim:px-drift-diag;top:15%;right:10%"></span>
+        <span class="pixel-float" style="--size:6px;--dx:14px;--dy:-58px;--dur:4.8s;--delay:1.5s;--anim:px-drift-diag;top:60%;left:10%"></span>
+        <span class="pixel-float" style="--size:4px;--dx:-6px;--dy:-30px;--dur:3s;--delay:2.1s;--anim:px-pulse;top:30%;left:0%"></span>
+        <span class="pixel-float" style="--size:7px;--dx:12px;--dy:-42px;--dur:5.2s;--delay:0.9s;--anim:px-pulse;top:75%;right:8%"></span>
+        <img src="img/foto-lp-1.png" alt="Qualidade de pele — a nova porta de entrada da estética" class="hero__face-img">
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
      SECTION 2 — CONTEXT
      ══════════════════════════════════════════ -->
-<section class="context">
-  <!-- Animated floating pixels in context -->
-  <span class="pixel-float" style="--size:7px;--color:rgba(200,16,46,0.5);--dx:20px;--dy:-50px;--dur:5s;--delay:0.5s;top:15%;left:5%"></span>
-  <span class="pixel-float" style="--size:5px;--color:rgba(200,16,46,0.4);--dx:-15px;--dy:-40px;--dur:4.5s;--delay:1.5s;top:60%;right:8%"></span>
-  <span class="pixel-float" style="--size:8px;--color:rgba(200,16,46,0.3);--dx:12px;--dy:-55px;--dur:5.5s;--delay:2.5s;--anim:px-pulse;top:80%;left:12%"></span>
+  <section class="context">
+    <!-- Animated floating pixels in context -->
+    <span class="pixel-float" style="--size:7px;--color:rgba(200,16,46,0.5);--dx:20px;--dy:-50px;--dur:5s;--delay:0.5s;top:15%;left:5%"></span>
+    <span class="pixel-float" style="--size:5px;--color:rgba(200,16,46,0.4);--dx:-15px;--dy:-40px;--dur:4.5s;--delay:1.5s;top:60%;right:8%"></span>
+    <span class="pixel-float" style="--size:8px;--color:rgba(200,16,46,0.3);--dx:12px;--dy:-55px;--dur:5.5s;--delay:2.5s;--anim:px-pulse;top:80%;left:12%"></span>
 
-  <div class="container">
-    <div class="context__content reveal reveal--left">
-      <div class="context__accent">
-        <div class="pixel-grid pixel-grid--3x3" style="--px:6px">
-          <span class="px"></span><span class="px--empty"></span><span class="px"></span>
-          <span class="px--empty"></span><span class="px"></span><span class="px--empty"></span>
-          <span class="px"></span><span class="px--empty"></span><span class="px--empty"></span>
+    <div class="container">
+      <div class="context__content reveal reveal--left">
+        <div class="context__accent">
+          <div class="pixel-grid pixel-grid--3x3" style="--px:6px">
+            <span class="px"></span><span class="px--empty"></span><span class="px"></span>
+            <span class="px--empty"></span><span class="px"></span><span class="px--empty"></span>
+            <span class="px"></span><span class="px--empty"></span><span class="px--empty"></span>
+          </div>
+          <span class="label">O cenário</span>
         </div>
-        <span class="label">O cenário</span>
+        <h2 class="context__headline">O mercado não avisa quando muda.<br>Ele deixa pistas.</h2>
+        <p class="context__text">A paciente de 2027 vai chegar à sua clínica já consultada pela inteligência artificial e querendo mais do que um plano de cuidado. O relatório reúne as pistas para você enxergar a oportunidade antes que ela fique óbvia para todos.</p>
       </div>
-      <h2 class="context__headline">O mercado não avisa quando muda.<br>Ele deixa pistas.</h2>
-      <p class="context__text">A paciente de 2027 vai chegar à sua clínica já consultada pela inteligência artificial e querendo mais do que um plano de cuidado. O relatório reúne as pistas para você enxergar a oportunidade antes que ela fique óbvia para todos.</p>
+      <div class="context__visual reveal reveal--right reveal--delay-1">
+        <div class="frame" style="top:-44px;right:-44px;width:68%;height:72%"><i></i><i></i><i></i><i></i></div>
+        <div class="frame" style="bottom:-36px;left:-36px;width:46%;height:42%;--fdelay:-4.5s"><i></i><i></i><i></i><i></i></div>
+        <img src="img/fita-metrica.png" alt="Rosto de mulher envolto por fitas métricas — o rosto pós-caneta" class="context__img">
+      </div>
     </div>
-    <div class="context__visual reveal reveal--right reveal--delay-1">
-      <div class="frame" style="top:-44px;right:-44px;width:68%;height:72%"><i></i><i></i><i></i><i></i></div>
-      <div class="frame" style="bottom:-36px;left:-36px;width:46%;height:42%;--fdelay:-4.5s"><i></i><i></i><i></i><i></i></div>
-      <img src="img/designer-4.jpg" alt="Olhar editorial — a nova era da estética" class="context__img">
-    </div>
-  </div>
-</section>
+  </section>
 
-<!-- ══════════════════════════════════════════
+  <!-- ══════════════════════════════════════════
      SECTION 3 — REPORT (what's inside)
      ══════════════════════════════════════════ -->
-<section class="report">
-  <div class="container">
-    <div class="report__visual reveal reveal--left">
-      <div class="mk3d" id="mk3d">
-        <div class="mk3d__tilt">
-          <div class="mk3d__float">
-            <img src="img/mockup-1.png" alt="Relatório Futurologia da Beauty Economy 2027" class="report__mockup">
-            <div class="mk3d__scan" aria-hidden="true"></div>
-            <svg class="mk3d__map" viewBox="0 0 1536 1024" aria-hidden="true" focusable="false">
-              <path class="mm-frame" d="M40 90 V20 H110 M1426 20 H1496 V90 M1496 934 V1004 H1426 M110 1004 H40 V934"/>
-              <path id="mm-t1" class="mm-link" pathLength="1" d="M272 395 L905 195 L1050 400 L1290 585"/>
-              <path class="mm-lead" pathLength="1" style="--i:0" d="M272 395 H-60 M-60 375 V415"/>
-              <path class="mm-lead" pathLength="1" style="--i:1" d="M905 195 V-50 M885 -50 H925"/>
-              <path id="mm-t2" class="mm-lead" pathLength="1" style="--i:2" d="M1050 400 H1610 M1610 380 V420"/>
-              <path class="mm-lead" pathLength="1" style="--i:3" d="M1290 585 L1380 700 H1610 M1610 680 V720"/>
-              <path class="mm-lead" pathLength="1" style="--i:4" d="M330 820 L240 930 H-60 M-60 910 V950"/>
-              <path class="mm-cross" d="M500 111 h18 M509 102 v18"/>
-              <path class="mm-cross" d="M1400 811 h18 M1409 802 v18"/>
-              <path class="mm-cross" d="M170 871 h18 M179 862 v18"/>
-              <path class="mm-cross" d="M700 891 h18 M709 882 v18"/>
-              <path class="mm-cross" d="M1330 251 h18 M1339 242 v18"/>
-              <g class="mm-pt" style="--i:0"><circle class="mm-ring" cx="272" cy="395" r="26"/><circle class="mm-dot" cx="272" cy="395" r="9"/><text class="mm-tag" x="-80" y="388" text-anchor="end">01</text><circle class="mm-hit" cx="272" cy="395" r="52"/></g>
-              <g class="mm-pt" style="--i:1"><circle class="mm-ring" cx="905" cy="195" r="26"/><circle class="mm-dot" cx="905" cy="195" r="9"/><text class="mm-tag" x="905" y="-70" text-anchor="middle">02</text><circle class="mm-hit" cx="905" cy="195" r="52"/></g>
-              <g class="mm-pt" style="--i:2"><circle class="mm-ring" cx="1050" cy="400" r="26"/><circle class="mm-dot" cx="1050" cy="400" r="9"/><text class="mm-tag" x="1630" y="392">03</text><circle class="mm-hit" cx="1050" cy="400" r="52"/></g>
-              <g class="mm-pt" style="--i:3"><circle class="mm-ring" cx="1290" cy="585" r="26"/><circle class="mm-dot" cx="1290" cy="585" r="9"/><text class="mm-tag" x="1630" y="712">04</text><circle class="mm-hit" cx="1290" cy="585" r="52"/></g>
-              <g class="mm-pt" style="--i:4"><circle class="mm-ring" cx="330" cy="820" r="26"/><circle class="mm-dot" cx="330" cy="820" r="9"/><text class="mm-tag" x="-80" y="962" text-anchor="end">05</text><circle class="mm-hit" cx="330" cy="820" r="52"/></g>
-              <circle class="mm-runner" r="7"><animateMotion dur="9s" begin="3.4s" repeatCount="indefinite"><mpath href="#mm-t1"/></animateMotion></circle>
-              <circle class="mm-runner" r="5.5"><animateMotion dur="5s" begin="4.6s" repeatCount="indefinite"><mpath href="#mm-t2"/></animateMotion></circle>
-            </svg>
+  <section class="report">
+    <div class="container">
+      <div class="report__visual reveal reveal--left">
+        <div class="mk3d" id="mk3d">
+          <div class="mk3d__tilt">
+            <div class="mk3d__float">
+              <img src="img/mockup-1.png" alt="Relatório Futurologia da Beauty Economy 2027" class="report__mockup">
+              <div class="mk3d__scan" aria-hidden="true"></div>
+              <svg class="mk3d__map" viewBox="0 0 1536 1024" aria-hidden="true" focusable="false">
+                <path class="mm-frame" d="M40 90 V20 H110 M1426 20 H1496 V90 M1496 934 V1004 H1426 M110 1004 H40 V934" />
+                <path id="mm-t1" class="mm-link" pathLength="1" d="M272 395 L905 195 L1050 400 L1290 585" />
+                <path class="mm-lead" pathLength="1" style="--i:0" d="M272 395 H-60 M-60 375 V415" />
+                <path class="mm-lead" pathLength="1" style="--i:1" d="M905 195 V-50 M885 -50 H925" />
+                <path id="mm-t2" class="mm-lead" pathLength="1" style="--i:2" d="M1050 400 H1610 M1610 380 V420" />
+                <path class="mm-lead" pathLength="1" style="--i:3" d="M1290 585 L1380 700 H1610 M1610 680 V720" />
+                <path class="mm-lead" pathLength="1" style="--i:4" d="M330 820 L240 930 H-60 M-60 910 V950" />
+                <path class="mm-cross" d="M500 111 h18 M509 102 v18" />
+                <path class="mm-cross" d="M1400 811 h18 M1409 802 v18" />
+                <path class="mm-cross" d="M170 871 h18 M179 862 v18" />
+                <path class="mm-cross" d="M700 891 h18 M709 882 v18" />
+                <path class="mm-cross" d="M1330 251 h18 M1339 242 v18" />
+                <g class="mm-pt" style="--i:0">
+                  <circle class="mm-ring" cx="272" cy="395" r="26" />
+                  <circle class="mm-dot" cx="272" cy="395" r="9" /><text class="mm-tag" x="-80" y="388" text-anchor="end">01</text>
+                  <circle class="mm-hit" cx="272" cy="395" r="52" />
+                </g>
+                <g class="mm-pt" style="--i:1">
+                  <circle class="mm-ring" cx="905" cy="195" r="26" />
+                  <circle class="mm-dot" cx="905" cy="195" r="9" /><text class="mm-tag" x="905" y="-70" text-anchor="middle">02</text>
+                  <circle class="mm-hit" cx="905" cy="195" r="52" />
+                </g>
+                <g class="mm-pt" style="--i:2">
+                  <circle class="mm-ring" cx="1050" cy="400" r="26" />
+                  <circle class="mm-dot" cx="1050" cy="400" r="9" /><text class="mm-tag" x="1630" y="392">03</text>
+                  <circle class="mm-hit" cx="1050" cy="400" r="52" />
+                </g>
+                <g class="mm-pt" style="--i:3">
+                  <circle class="mm-ring" cx="1290" cy="585" r="26" />
+                  <circle class="mm-dot" cx="1290" cy="585" r="9" /><text class="mm-tag" x="1630" y="712">04</text>
+                  <circle class="mm-hit" cx="1290" cy="585" r="52" />
+                </g>
+                <g class="mm-pt" style="--i:4">
+                  <circle class="mm-ring" cx="330" cy="820" r="26" />
+                  <circle class="mm-dot" cx="330" cy="820" r="9" /><text class="mm-tag" x="-80" y="962" text-anchor="end">05</text>
+                  <circle class="mm-hit" cx="330" cy="820" r="52" />
+                </g>
+                <circle class="mm-runner" r="7">
+                  <animateMotion dur="9s" begin="3.4s" repeatCount="indefinite">
+                    <mpath href="#mm-t1" />
+                  </animateMotion>
+                </circle>
+                <circle class="mm-runner" r="5.5">
+                  <animateMotion dur="5s" begin="4.6s" repeatCount="indefinite">
+                    <mpath href="#mm-t2" />
+                  </animateMotion>
+                </circle>
+              </svg>
+            </div>
           </div>
         </div>
       </div>
+      <div class="report__content reveal reveal--right reveal--delay-1">
+        <div class="report__accent">
+          <div class="pixel-grid pixel-grid--3x3" style="--px:6px">
+            <span class="px"></span><span class="px--empty"></span><span class="px"></span>
+            <span class="px--empty"></span><span class="px"></span><span class="px--empty"></span>
+            <span class="px--empty"></span><span class="px--empty"></span><span class="px"></span>
+          </div>
+          <span class="label" style="color:rgba(255,255,255,0.5)">O que você vai encontrar</span>
+        </div>
+        <h2 class="report__headline">O que você vai encontrar</h2>
+        <p class="report__text">Seis tendências, três forças e as apostas da Academia para 2027. Gratuito, para baixar na hora.</p>
+        <div class="report__stats">
+          <div class="stat">
+            <span class="stat__num" data-count="63" data-suffix="%">63%</span>
+            <p class="stat__text">dos usuários de caneta emagrecedora que procuraram tratamento facial nunca tinham sido pacientes de estética.</p>
+          </div>
+          <div class="stat">
+            <span class="stat__num" data-count="2.5" data-decimals="1" data-suffix="x">2,5x</span>
+            <p class="stat__text">é quanto os membros de clube gastam a mais do que pacientes avulsas.</p>
+          </div>
+          <div class="stat">
+            <span class="stat__num" data-count="30" data-suffix="%">30%</span>
+            <p class="stat__text">das pacientes de estética já pesquisam tratamento com IA.</p>
+          </div>
+        </div>
+      </div>
+      <div class="report__features reveal reveal--delay-2">
+        <div class="feature">
+          <div class="blink-mark" aria-hidden="true"></div>
+          <p class="feature__text">Mais de 30 fontes, incluindo McKinsey, ISAPS, Allergan, Euromonitor e Mintel.</p>
+        </div>
+        <div class="feature">
+          <div class="blink-mark" aria-hidden="true"></div>
+          <p class="feature__text">Cada tendência apresenta o sinal, a leitura para a harmonização e a aposta estratégica da Academia.</p>
+        </div>
+        <div class="feature">
+          <div class="blink-mark" aria-hidden="true"></div>
+          <p class="feature__text">Ações práticas para clínicas, incluindo um teste para descobrir se a IA recomenda o seu negócio.</p>
+        </div>
+      </div>
     </div>
-    <div class="report__content reveal reveal--right reveal--delay-1">
-      <div class="report__accent">
-        <div class="pixel-grid pixel-grid--3x3" style="--px:6px">
-          <span class="px"></span><span class="px--empty"></span><span class="px"></span>
-          <span class="px--empty"></span><span class="px"></span><span class="px--empty"></span>
-          <span class="px--empty"></span><span class="px--empty"></span><span class="px"></span>
-        </div>
-        <span class="label" style="color:rgba(255,255,255,0.5)">O que você vai encontrar</span>
-      </div>
-      <h2 class="report__headline">O que você vai encontrar</h2>
-      <p class="report__text">Seis tendências, três forças e as apostas da Academia para 2027. Gratuito, direto no seu e-mail.</p>
-      <div class="report__stats">
-        <div class="stat">
-          <span class="stat__num" data-count="63" data-suffix="%">63%</span>
-          <p class="stat__text">dos usuários de caneta emagrecedora que procuraram tratamento facial nunca tinham sido pacientes de estética.</p>
-        </div>
-        <div class="stat">
-          <span class="stat__num" data-count="2.5" data-decimals="1" data-suffix="x">2,5x</span>
-          <p class="stat__text">é quanto os membros de clube gastam a mais do que pacientes avulsas.</p>
-        </div>
-        <div class="stat">
-          <span class="stat__num" data-count="30" data-suffix="%">30%</span>
-          <p class="stat__text">das pacientes de estética já pesquisam tratamento com IA.</p>
-        </div>
-      </div>
-    </div>
-    <div class="report__features reveal reveal--delay-2">
-      <div class="feature">
-        <div class="blink-mark" aria-hidden="true"></div>
-        <p class="feature__text">Mais de 30 fontes, incluindo McKinsey, ISAPS, Allergan, Euromonitor e Mintel.</p>
-      </div>
-      <div class="feature">
-        <div class="blink-mark" aria-hidden="true"></div>
-        <p class="feature__text">Cada tendência apresenta o sinal, a leitura para a harmonização e a aposta estratégica da Academia.</p>
-      </div>
-      <div class="feature">
-        <div class="blink-mark" aria-hidden="true"></div>
-        <p class="feature__text">Ações práticas para clínicas, incluindo um teste para descobrir se a IA recomenda o seu negócio.</p>
-      </div>
-    </div>
-  </div>
-</section>
+  </section>
 
-<!-- ══════════════════════════════════════════
+  <!-- ══════════════════════════════════════════
      SECTION 4 — LEAD GENERATION
      ══════════════════════════════════════════ -->
-<section class="leadgen" id="formulario">
-  <!-- Animated floating pixels in leadgen -->
-  <span class="pixel-float" style="--size:7px;--color:rgba(200,16,46,0.5);--dx:-14px;--dy:-48px;--dur:4.4s;--delay:0.4s;top:12%;right:6%"></span>
-  <span class="pixel-float" style="--size:5px;--color:rgba(200,16,46,0.4);--dx:16px;--dy:-38px;--dur:5s;--delay:1.6s;top:50%;right:3%"></span>
-  <span class="pixel-float" style="--size:9px;--color:rgba(200,16,46,0.3);--dx:-10px;--dy:-52px;--dur:4.8s;--delay:2.2s;--anim:px-drift-diag;top:75%;right:10%"></span>
-  <span class="pixel-float" style="--size:6px;--color:rgba(200,16,46,0.5);--dx:12px;--dy:-44px;--dur:3.6s;--delay:0.8s;--anim:px-pulse;top:30%;left:45%"></span>
-  <div class="leadgen__grid">
-    <div class="leadgen__visual reveal reveal--left">
-      <img src="img/procedimento-seringa.jpg" alt="Paciente recebendo procedimento estético facial com seringa" class="leadgen__img">
-      <svg class="facemap" viewBox="0 0 675 1200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-        <!-- linhas de mapeamento -->
-        <path class="fm-line" pathLength="1" d="M95 520 L235 640 L243 778 L190 960"/>
-        <path class="fm-line fm-line--2" pathLength="1" d="M56 822 L150 736 L235 640"/>
-        <path id="fm-track-1" d="M95 520 L235 640 L243 778 L190 960" fill="none"/>
-        <path id="fm-track-2" d="M56 822 L150 736 L235 640" fill="none"/>
-        <!-- guias finas -->
-        <path class="fm-guide" pathLength="1" d="M0 520 H95"/>
-        <path class="fm-guide fm-guide--2" pathLength="1" d="M243 778 H410"/>
-        <!-- cruzes de referência -->
-        <path class="fm-cross" d="M118 322 h10 M123 317 v10"/>
-        <path class="fm-cross" d="M318 588 h10 M323 583 v10"/>
-        <path class="fm-cross" d="M300 900 h10 M305 895 v10"/>
-        <path class="fm-cross" d="M120 1080 h10 M125 1075 v10"/>
-        <!-- zonas interativas -->
-        <g class="fm-zone" style="--i:0">
-          <rect class="fm-box" pathLength="1" x="14" y="398" width="206" height="168"/>
-          <path class="fm-corner" d="M14 418 V398 H34 M200 398 H220 V418 M220 546 V566 H200 M34 566 H14 V546"/>
-          <circle class="fm-ring" cx="95" cy="520" r="14"/><circle class="fm-dot" cx="95" cy="520" r="3.5"/>
-          <text class="fm-tag" x="22" y="388">01</text>
-          <rect class="fm-hit" x="14" y="398" width="206" height="168"/>
-        </g>
-        <g class="fm-zone" style="--i:1">
-          <rect class="fm-box" pathLength="1" x="118" y="566" width="252" height="234"/>
-          <path class="fm-corner" d="M118 586 V566 H138 M350 566 H370 V586 M370 780 V800 H350 M138 800 H118 V780"/>
-          <circle class="fm-ring" cx="235" cy="640" r="14"/><circle class="fm-dot" cx="235" cy="640" r="3.5"/>
-          <text class="fm-tag" x="126" y="556">02</text>
-          <rect class="fm-hit" x="118" y="566" width="252" height="234"/>
-        </g>
-        <g class="fm-zone" style="--i:2">
-          <rect class="fm-box" pathLength="1" x="206" y="738" width="150" height="86"/>
-          <path class="fm-corner" d="M206 754 V738 H222 M340 738 H356 V754 M356 808 V824 H340 M222 824 H206 V808"/>
-          <circle class="fm-ring" cx="243" cy="778" r="14"/><circle class="fm-dot" cx="243" cy="778" r="3.5"/>
-          <text class="fm-tag" x="214" y="730">03</text>
-          <rect class="fm-hit" x="206" y="738" width="150" height="86"/>
-        </g>
-        <g class="fm-zone" style="--i:3">
-          <rect class="fm-box" pathLength="1" x="62" y="884" width="262" height="150"/>
-          <path class="fm-corner" d="M62 902 V884 H80 M306 884 H324 V902 M324 1016 V1034 H306 M80 1034 H62 V1016"/>
-          <circle class="fm-ring" cx="190" cy="960" r="14"/><circle class="fm-dot" cx="190" cy="960" r="3.5"/>
-          <text class="fm-tag" x="70" y="874">04</text>
-          <rect class="fm-hit" x="62" y="884" width="262" height="150"/>
-        </g>
-        <g class="fm-zone fm-zone--minor" style="--i:4">
-          <circle class="fm-ring" cx="56" cy="822" r="12"/><circle class="fm-dot" cx="56" cy="822" r="3"/>
-          <circle class="fm-hit" cx="56" cy="822" r="26"/>
-        </g>
-        <!-- pontos percorrendo as linhas -->
-        <circle class="fm-runner" r="3.2"><animateMotion dur="7s" begin="3.2s" repeatCount="indefinite"><mpath href="#fm-track-1"/></animateMotion></circle>
-        <circle class="fm-runner" r="2.6"><animateMotion dur="5.5s" begin="4s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#fm-track-2"/></animateMotion></circle>
-      </svg>
-    </div>
-    <div class="leadgen__content reveal reveal--right reveal--delay-1">
-      <div class="leadgen__accent">
-        <div class="pixel-grid pixel-grid--3x3" style="--px:6px">
-          <span class="px"></span><span class="px--empty"></span><span class="px"></span>
-          <span class="px--empty"></span><span class="px"></span><span class="px--empty"></span>
-          <span class="px--empty"></span><span class="px--empty"></span><span class="px"></span>
-        </div>
-        <span class="label">Acesso gratuito</span>
+  <section class="leadgen" id="formulario">
+    <!-- Animated floating pixels in leadgen -->
+    <span class="pixel-float" style="--size:7px;--color:rgba(200,16,46,0.5);--dx:-14px;--dy:-48px;--dur:4.4s;--delay:0.4s;top:12%;right:6%"></span>
+    <span class="pixel-float" style="--size:5px;--color:rgba(200,16,46,0.4);--dx:16px;--dy:-38px;--dur:5s;--delay:1.6s;top:50%;right:3%"></span>
+    <span class="pixel-float" style="--size:9px;--color:rgba(200,16,46,0.3);--dx:-10px;--dy:-52px;--dur:4.8s;--delay:2.2s;--anim:px-drift-diag;top:75%;right:10%"></span>
+    <span class="pixel-float" style="--size:6px;--color:rgba(200,16,46,0.5);--dx:12px;--dy:-44px;--dur:3.6s;--delay:0.8s;--anim:px-pulse;top:30%;left:45%"></span>
+    <div class="leadgen__grid">
+      <div class="leadgen__visual reveal reveal--left">
+        <img src="img/procedimento-seringa.jpg" alt="Paciente recebendo procedimento estético facial com seringa" class="leadgen__img">
+        <svg class="facemap" viewBox="0 0 675 1200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+          <!-- linhas de mapeamento -->
+          <path class="fm-line" pathLength="1" d="M95 520 L235 640 L243 778 L190 960" />
+          <path class="fm-line fm-line--2" pathLength="1" d="M56 822 L150 736 L235 640" />
+          <path id="fm-track-1" d="M95 520 L235 640 L243 778 L190 960" fill="none" />
+          <path id="fm-track-2" d="M56 822 L150 736 L235 640" fill="none" />
+          <!-- guias finas -->
+          <path class="fm-guide" pathLength="1" d="M0 520 H95" />
+          <path class="fm-guide fm-guide--2" pathLength="1" d="M243 778 H410" />
+          <!-- cruzes de referência -->
+          <path class="fm-cross" d="M118 322 h10 M123 317 v10" />
+          <path class="fm-cross" d="M318 588 h10 M323 583 v10" />
+          <path class="fm-cross" d="M300 900 h10 M305 895 v10" />
+          <path class="fm-cross" d="M120 1080 h10 M125 1075 v10" />
+          <!-- zonas interativas -->
+          <g class="fm-zone" style="--i:0">
+            <rect class="fm-box" pathLength="1" x="14" y="398" width="206" height="168" />
+            <path class="fm-corner" d="M14 418 V398 H34 M200 398 H220 V418 M220 546 V566 H200 M34 566 H14 V546" />
+            <circle class="fm-ring" cx="95" cy="520" r="14" />
+            <circle class="fm-dot" cx="95" cy="520" r="3.5" />
+            <text class="fm-tag" x="22" y="388">01</text>
+            <rect class="fm-hit" x="14" y="398" width="206" height="168" />
+          </g>
+          <g class="fm-zone" style="--i:1">
+            <rect class="fm-box" pathLength="1" x="118" y="566" width="252" height="234" />
+            <path class="fm-corner" d="M118 586 V566 H138 M350 566 H370 V586 M370 780 V800 H350 M138 800 H118 V780" />
+            <circle class="fm-ring" cx="235" cy="640" r="14" />
+            <circle class="fm-dot" cx="235" cy="640" r="3.5" />
+            <text class="fm-tag" x="126" y="556">02</text>
+            <rect class="fm-hit" x="118" y="566" width="252" height="234" />
+          </g>
+          <g class="fm-zone" style="--i:2">
+            <rect class="fm-box" pathLength="1" x="206" y="738" width="150" height="86" />
+            <path class="fm-corner" d="M206 754 V738 H222 M340 738 H356 V754 M356 808 V824 H340 M222 824 H206 V808" />
+            <circle class="fm-ring" cx="243" cy="778" r="14" />
+            <circle class="fm-dot" cx="243" cy="778" r="3.5" />
+            <text class="fm-tag" x="214" y="730">03</text>
+            <rect class="fm-hit" x="206" y="738" width="150" height="86" />
+          </g>
+          <g class="fm-zone" style="--i:3">
+            <rect class="fm-box" pathLength="1" x="62" y="884" width="262" height="150" />
+            <path class="fm-corner" d="M62 902 V884 H80 M306 884 H324 V902 M324 1016 V1034 H306 M80 1034 H62 V1016" />
+            <circle class="fm-ring" cx="190" cy="960" r="14" />
+            <circle class="fm-dot" cx="190" cy="960" r="3.5" />
+            <text class="fm-tag" x="70" y="874">04</text>
+            <rect class="fm-hit" x="62" y="884" width="262" height="150" />
+          </g>
+          <g class="fm-zone fm-zone--minor" style="--i:4">
+            <circle class="fm-ring" cx="56" cy="822" r="12" />
+            <circle class="fm-dot" cx="56" cy="822" r="3" />
+            <circle class="fm-hit" cx="56" cy="822" r="26" />
+          </g>
+          <!-- pontos percorrendo as linhas -->
+          <circle class="fm-runner" r="3.2">
+            <animateMotion dur="7s" begin="3.2s" repeatCount="indefinite">
+              <mpath href="#fm-track-1" />
+            </animateMotion>
+          </circle>
+          <circle class="fm-runner" r="2.6">
+            <animateMotion dur="5.5s" begin="4s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear">
+              <mpath href="#fm-track-2" />
+            </animateMotion>
+          </circle>
+        </svg>
       </div>
-      <h2 class="leadgen__title">Receba o relatório agora</h2>
-      <p class="leadgen__subtitle">Preencha os campos e o PDF chega no seu e-mail.</p>
-
-      <form class="form" onsubmit="return false">
-        <div class="form__group">
-          <label class="form__label" for="nome">Nome</label>
-          <input class="form__input" type="text" id="nome" placeholder="Seu nome completo">
-        </div>
-        <div class="form__group">
-          <label class="form__label" for="email">E-mail</label>
-          <input class="form__input" type="email" id="email" placeholder="seu@email.com">
-        </div>
-        <div class="form__group">
-          <label class="form__label" for="whatsapp">WhatsApp</label>
-          <input class="form__input" type="tel" id="whatsapp" placeholder="(00) 00000-0000">
-        </div>
-        <div class="form__group">
-          <label class="form__label" for="profissao">Profissão</label>
-          <select class="form__select" id="profissao">
-            <option value="" disabled selected>Selecione sua profissão</option>
-            <option>Dentista</option>
-            <option>Biomédica</option>
-            <option>Médica</option>
-            <option>Enfermeira</option>
-            <option>Farmacêutica</option>
-            <option>Esteticista</option>
-            <option>Outra</option>
-          </select>
-        </div>
-        <div class="form__group">
-          <label class="form__label">Você tem clínica ou consultório próprio?</label>
-          <div class="form__radio-group">
-            <label class="form__radio"><input type="radio" name="clinica" value="sim"> Sim</label>
-            <label class="form__radio"><input type="radio" name="clinica" value="nao"> Ainda não</label>
+      <div class="leadgen__content reveal reveal--right reveal--delay-1">
+        <div class="leadgen__accent">
+          <div class="pixel-grid pixel-grid--3x3" style="--px:6px">
+            <span class="px"></span><span class="px--empty"></span><span class="px"></span>
+            <span class="px--empty"></span><span class="px"></span><span class="px--empty"></span>
+            <span class="px--empty"></span><span class="px--empty"></span><span class="px"></span>
           </div>
+          <span class="label">Acesso gratuito</span>
         </div>
-        <div class="form__group">
-          <label class="form__label">Já foi aluna ou comprou algum produto da Academia da Independência?</label>
-          <div class="form__radio-group">
-            <label class="form__radio"><input type="radio" name="aluna" value="sim"> Sim</label>
-            <label class="form__radio"><input type="radio" name="aluna" value="nao"> Não</label>
+        <h2 class="leadgen__title">Receba o relatório agora</h2>
+        <p class="leadgen__subtitle">Preencha os campos e baixe o PDF na hora.</p>
+
+        <form class="form" id="lead-form">
+          <div class="form__group">
+            <label class="form__label" for="nome">Nome</label>
+            <input class="form__input" type="text" id="nome" name="nome" placeholder="Seu nome completo" required>
           </div>
-        </div>
+          <div class="form__group">
+            <label class="form__label" for="email">E-mail</label>
+            <input class="form__input" type="email" id="email" name="email" placeholder="seu@email.com" required>
+          </div>
+          <div class="form__group">
+            <label class="form__label" for="whatsapp">WhatsApp</label>
+            <input class="form__input" type="tel" id="whatsapp" name="whatsapp" placeholder="(00) 00000-0000" required>
+          </div>
+          <div class="form__group">
+            <label class="form__label" for="profissao">Profissão</label>
+            <select class="form__select" id="profissao" name="profissao" required>
+              <option value="" disabled selected>Selecione sua profissão</option>
+              <option>Dentista</option>
+              <option>Biomédica</option>
+              <option>Médica</option>
+              <option>Enfermeira</option>
+              <option>Farmacêutica</option>
+              <option>Esteticista</option>
+              <option>Outra</option>
+            </select>
+          </div>
+          <div class="form__group">
+            <label class="form__label">Você tem clínica ou consultório próprio?</label>
+            <div class="form__radio-group">
+              <label class="form__radio"><input type="radio" name="clinica" value="sim" required> Sim</label>
+              <label class="form__radio"><input type="radio" name="clinica" value="nao"> Ainda não</label>
+            </div>
+          </div>
+          <div class="form__group">
+            <label class="form__label">Já foi aluna ou comprou algum produto da Academia da Independência?</label>
+            <div class="form__radio-group">
+              <label class="form__radio"><input type="radio" name="aluna" value="sim" required> Sim</label>
+              <label class="form__radio"><input type="radio" name="aluna" value="nao"> Não</label>
+            </div>
+          </div>
 
-        <label class="form__checkbox">
-          <input type="checkbox">
-          <span>Aceito receber conteúdos e contatos da Academia da Independência e concordo com a <a href="#">Política de Privacidade</a>.</span>
-        </label>
+          <label class="form__checkbox">
+            <input type="checkbox" name="consentimento" required>
+            <span>Aceito receber conteúdos e contatos da Academia da Independência e concordo com a <a href="#">Política de Privacidade</a>.</span>
+          </label>
 
-        <button type="submit" class="form__submit">
-          Quero o relatório 2027
-          <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M2 8h12M10 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
-          </svg>
-        </button>
+          <button type="submit" class="form__submit">
+            Quero o relatório 2027
+            <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M2 8h12M10 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
+            </svg>
+          </button>
 
-        <p class="form__micro">Seus dados servem para enviar o relatório e falar com você sobre o mercado da harmonização. Você pode sair da lista quando quiser.</p>
-      </form>
+          <p class="form__success" id="form-success" hidden>Pronto! O download do relatório começou. Se não iniciar, <a href="relatorio-beauty-economy-2027.pdf" download="Futurologia-Beauty-Economy-2027.pdf">clique aqui</a>.</p>
+
+          <p class="form__micro">Seus dados servem para falarmos com você sobre o mercado da harmonização. Você pode sair da lista quando quiser.</p>
+        </form>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ══════════════════════════════════════════
+  <!-- ══════════════════════════════════════════
      FOOTER
      ══════════════════════════════════════════ -->
-<footer class="footer">
-  <div class="container">
-    <p class="footer__text">Futurologia da Beauty Economy 2027 por Academia da Independência</p>
-    <div class="footer__links">
-      <a href="https://www.instagram.com/academiadaindependencia/" target="_blank" rel="noopener" class="footer__link">Instagram</a>
-      <a href="https://academiadaindependencia.substack.com/" target="_blank" rel="noopener" class="footer__link">Substack</a>
+  <footer class="footer">
+    <div class="container">
+      <p class="footer__text">Futurologia da Beauty Economy 2027 por Academia da Independência</p>
+      <div class="footer__links">
+        <a href="https://www.instagram.com/academiadaindependencia/" target="_blank" rel="noopener" class="footer__link">Instagram</a>
+        <a href="https://academiadaindependencia.substack.com/" target="_blank" rel="noopener" class="footer__link">Substack</a>
+      </div>
     </div>
-  </div>
-</footer>
+  </footer>
 
-<script>
-(function(){
-  var observer = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if(e.isIntersecting){
-        e.target.classList.add('is-visible');
+  <script>
+    // Download do relatório após envio válido do formulário
+    (function () {
+      var PDF_URL = 'relatorio-beauty-economy-2027.pdf';
+      var form = document.getElementById('lead-form');
+      if (!form) return;
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!form.checkValidity()) { form.reportValidity(); return; }
+        var a = document.createElement('a');
+        a.href = PDF_URL;
+        a.download = 'Futurologia-Beauty-Economy-2027.pdf';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        document.getElementById('form-success').hidden = false;
+      });
+    })();
+
+    (function () {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) {
+            e.target.classList.add('is-visible');
+          }
+        });
+      }, { threshold: 0.15 });
+
+      document.querySelectorAll('.reveal').forEach(function (el) {
+        observer.observe(el);
+      });
+
+      var mapObs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('is-mapped'); mapObs.unobserve(e.target); }
+        });
+      }, { threshold: 0.3 });
+      var fm = document.querySelector('.facemap');
+      if (fm) mapObs.observe(fm);
+      var mkMap = document.querySelector('.mk3d__map');
+      if (mkMap) mapObs.observe(mkMap);
+
+      /* Mockup: inclinação 3D e proximidade dos marcadores reagem ao cursor/toque */
+      var mk = document.getElementById('mk3d');
+      var reduceMk = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (mk && !reduceMk) {
+        var coarse = window.matchMedia('(hover: none)').matches;
+        var maxY = coarse ? 5 : 9, maxX = coarse ? 3.5 : 6;
+        var pts = mk.querySelectorAll('.mm-pt');
+        var tx = 0, ty = 0, cx = 0, cy = 0, px = null, py = null, raf = 0, inView = false;
+        function frame() {
+          raf = 0;
+          cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08;
+          mk.style.setProperty('--ry', (cx * maxY).toFixed(2) + 'deg');
+          mk.style.setProperty('--rx', (-cy * maxX).toFixed(2) + 'deg');
+          if (px !== null) {
+            pts.forEach(function (g) {
+              var r = g.getBoundingClientRect(), dx = px - (r.left + r.width / 2), dy = py - (r.top + r.height / 2);
+              var n = Math.max(0, 1 - Math.sqrt(dx * dx + dy * dy) / 260);
+              g.style.setProperty('--near', n.toFixed(3));
+            });
+          }
+          if (Math.abs(tx - cx) > 0.002 || Math.abs(ty - cy) > 0.002) raf = requestAnimationFrame(frame);
+        }
+        function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+        window.addEventListener('pointermove', function (e) {
+          if (!inView) return;
+          var r = mk.getBoundingClientRect();
+          tx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (window.innerWidth / 2)));
+          ty = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (window.innerHeight / 2)));
+          px = e.clientX; py = e.clientY;
+          kick();
+        }, { passive: true });
+        function resetMk() { tx = 0; ty = 0; px = null; pts.forEach(function (g) { g.style.setProperty('--near', 0); }); kick(); }
+        window.addEventListener('pointerup', function (e) { if (e.pointerType === 'touch') resetMk(); });
+        document.addEventListener('pointerleave', resetMk);
+        new IntersectionObserver(function (en) { inView = en[0].isIntersecting; if (!inView) { tx = 0; ty = 0; kick(); } }, { threshold: 0.05 }).observe(mk);
       }
-    });
-  },{threshold:0.15});
 
-  document.querySelectorAll('.reveal').forEach(function(el){
-    observer.observe(el);
-  });
-
-  var mapObs = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if(e.isIntersecting){ e.target.classList.add('is-mapped'); mapObs.unobserve(e.target); }
-    });
-  },{threshold:0.3});
-  var fm = document.querySelector('.facemap');
-  if(fm) mapObs.observe(fm);
-  var mkMap = document.querySelector('.mk3d__map');
-  if(mkMap) mapObs.observe(mkMap);
-
-  /* Mockup: inclinação 3D e proximidade dos marcadores reagem ao cursor/toque */
-  var mk = document.getElementById('mk3d');
-  var reduceMk = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(mk && !reduceMk){
-    var coarse = window.matchMedia('(hover: none)').matches;
-    var maxY = coarse ? 5 : 9, maxX = coarse ? 3.5 : 6;
-    var pts = mk.querySelectorAll('.mm-pt');
-    var tx = 0, ty = 0, cx = 0, cy = 0, px = null, py = null, raf = 0, inView = false;
-    function frame(){
-      raf = 0;
-      cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08;
-      mk.style.setProperty('--ry', (cx * maxY).toFixed(2) + 'deg');
-      mk.style.setProperty('--rx', (-cy * maxX).toFixed(2) + 'deg');
-      if(px !== null){
-        pts.forEach(function(g){
-          var r = g.getBoundingClientRect(), dx = px - (r.left + r.width/2), dy = py - (r.top + r.height/2);
-          var n = Math.max(0, 1 - Math.sqrt(dx*dx + dy*dy) / 260);
-          g.style.setProperty('--near', n.toFixed(3));
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function fmt(v, d) { return v.toFixed(d).replace('.', ','); }
+      function countUp(el) {
+        var end = parseFloat(el.dataset.count), d = parseInt(el.dataset.decimals || '0', 10), suf = el.dataset.suffix || '';
+        var dur = 1600, t0 = null;
+        function step(t) {
+          if (t0 === null) t0 = t;
+          var p = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
+          el.textContent = fmt(end * e, d) + suf;
+          if (p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+      var statObs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { countUp(e.target); statObs.unobserve(e.target); }
+        });
+      }, { threshold: 0.6 });
+      if (!reduce) {
+        document.querySelectorAll('.stat__num').forEach(function (el) {
+          el.textContent = fmt(0, parseInt(el.dataset.decimals || '0', 10)) + (el.dataset.suffix || '');
+          statObs.observe(el);
         });
       }
-      if(Math.abs(tx - cx) > 0.002 || Math.abs(ty - cy) > 0.002) raf = requestAnimationFrame(frame);
-    }
-    function kick(){ if(!raf) raf = requestAnimationFrame(frame); }
-    window.addEventListener('pointermove', function(e){
-      if(!inView) return;
-      var r = mk.getBoundingClientRect();
-      tx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width/2)) / (window.innerWidth/2)));
-      ty = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height/2)) / (window.innerHeight/2)));
-      px = e.clientX; py = e.clientY;
-      kick();
-    }, {passive:true});
-    function resetMk(){ tx = 0; ty = 0; px = null; pts.forEach(function(g){ g.style.setProperty('--near', 0); }); kick(); }
-    window.addEventListener('pointerup', function(e){ if(e.pointerType === 'touch') resetMk(); });
-    document.addEventListener('pointerleave', resetMk);
-    new IntersectionObserver(function(en){ inView = en[0].isIntersecting; if(!inView){ tx = 0; ty = 0; kick(); } },{threshold:0.05}).observe(mk);
-  }
-
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function fmt(v, d){ return v.toFixed(d).replace('.', ','); }
-  function countUp(el){
-    var end = parseFloat(el.dataset.count), d = parseInt(el.dataset.decimals || '0', 10), suf = el.dataset.suffix || '';
-    var dur = 1600, t0 = null;
-    function step(t){
-      if(t0 === null) t0 = t;
-      var p = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
-      el.textContent = fmt(end * e, d) + suf;
-      if(p < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
-  var statObs = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if(e.isIntersecting){ countUp(e.target); statObs.unobserve(e.target); }
-    });
-  },{threshold:0.6});
-  if(!reduce){
-    document.querySelectorAll('.stat__num').forEach(function(el){
-      el.textContent = fmt(0, parseInt(el.dataset.decimals || '0', 10)) + (el.dataset.suffix || '');
-      statObs.observe(el);
-    });
-  }
-})();
-</script>
+    })();
+  </script>
 
 </body>
+
 </html>
