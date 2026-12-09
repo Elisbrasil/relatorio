@@ -1457,6 +1457,14 @@
       flex-shrink: 0
     }
 
+    .form__hp {
+      position: absolute;
+      left: -10000px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden
+    }
+
     .form__success {
       font-size: 0.9rem;
       color: var(--text);
@@ -1939,6 +1947,11 @@
         <p class="leadgen__subtitle">Preencha os campos e baixe o PDF na hora.</p>
 
         <form class="form" id="lead-form">
+          <!-- Armadilha para robôs: campo invisível para pessoas; se vier preenchido, o envio é descartado -->
+          <div class="form__hp" aria-hidden="true">
+            <label for="site_empresa">Não preencha este campo</label>
+            <input type="text" id="site_empresa" name="site_empresa" tabindex="-1" autocomplete="off">
+          </div>
           <div class="form__group">
             <label class="form__label" for="nome">Nome</label>
             <input class="form__input" type="text" id="nome" name="nome" placeholder="Seu nome completo" required>
@@ -2030,8 +2043,9 @@
       });
 
       function sendLead() {
+        if (form.site_empresa && form.site_empresa.value) return; // robô: não envia
         var data = new URLSearchParams();
-        new FormData(form).forEach(function (v, k) { data.append(k, v); });
+        new FormData(form).forEach(function (v, k) { if (k !== 'site_empresa') data.append(k, v); });
         data.set('consentimento', form.consentimento.checked ? 'sim' : 'nao');
         TRACK_KEYS.forEach(function (k) {
           var v = qs.get(k);
