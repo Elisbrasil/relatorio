@@ -70,7 +70,6 @@
       color: var(--text-light)
     }
 
-    /* ─── Pixel Grid (static accents) ─── */
     .pixel-grid {
       display: grid;
       gap: 3px
@@ -102,7 +101,6 @@
       background: transparent
     }
 
-    /* ─── Animated Floating Pixels ─── */
     @keyframes px-drift-up {
       0% {
         transform: translate(0, 0) scale(0);
@@ -174,7 +172,6 @@
       z-index: 4;
     }
 
-    /* ─── Animated outline frames (squares drawing themselves) ─── */
     .frame {
       position: absolute;
       pointer-events: none;
@@ -335,7 +332,6 @@
       }
     }
 
-    /* ─── Scanner Overlay ─── */
     @keyframes scanner-breathe {
 
       0%,
@@ -418,7 +414,6 @@
       animation: scanner-line 2.5s ease-in-out infinite alternate;
     }
 
-    /* ─── Scroll Reveal ─── */
     .reveal {
       opacity: 0;
       transform: translateY(32px);
@@ -454,9 +449,6 @@
       transform: none
     }
 
-    /* ════════════════════════════════════
-   SECTION 1 — HERO (face-centered)
-   ════════════════════════════════════ */
     .hero {
       min-height: 100vh;
       display: flex;
@@ -496,7 +488,6 @@
       width: 100%;
     }
 
-    /* Left — headline + CTA */
     .hero__content {
       position: relative;
       z-index: 2
@@ -563,7 +554,6 @@
       transform: translateY(-2px)
     }
 
-    /* Center — face */
     .hero__face {
       position: relative;
       display: flex;
@@ -578,9 +568,6 @@
       max-width: 580px;
     }
 
-    /* ════════════════════════════════════
-   SECTION 2 — CONTEXT (editorial)
-   ════════════════════════════════════ */
     .context {
       padding: clamp(80px, 10vw, 140px) 0;
       background: var(--warm-bg);
@@ -637,9 +624,6 @@
       z-index: 2;
     }
 
-    /* ════════════════════════════════════
-   SECTION 3 — REPORT (what's inside)
-   ════════════════════════════════════ */
     .report {
       padding: clamp(80px, 10vw, 140px) 0;
       background: var(--black);
@@ -668,7 +652,6 @@
       filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.3));
     }
 
-    /* ─── Mockup: Floating 3D + Light Scan + Interactive Mapping ─── */
     .mk3d {
       width: 86%;
       max-width: 520px;
@@ -1068,9 +1051,6 @@
       }
     }
 
-    /* ════════════════════════════════════
-   SECTION 4 — LEAD GEN
-   ════════════════════════════════════ */
     .leadgen {
       background: var(--warm-bg);
       position: relative;
@@ -1098,7 +1078,6 @@
       display: block
     }
 
-    /* ─── Mapeamento facial (somente foto do procedimento) ─── */
     .facemap {
       position: absolute;
       inset: 0;
@@ -1346,7 +1325,6 @@
       margin-bottom: 40px;
     }
 
-    /* Form */
     .form__group {
       margin-bottom: 20px
     }
@@ -1484,9 +1462,6 @@
       margin-top: 16px
     }
 
-    /* ════════════════════════════════════
-   FOOTER
-   ════════════════════════════════════ */
     .footer {
       background: var(--black);
       color: rgba(255, 255, 255, 0.5);
@@ -1524,9 +1499,6 @@
       color: var(--white)
     }
 
-    /* ════════════════════════════════════
-   RESPONSIVE
-   ════════════════════════════════════ */
     @media(max-width:1080px) {
       .hero__layout {
         grid-template-columns: 1fr 1fr;
@@ -1671,9 +1643,6 @@
 
 <body>
 
-  <!-- ══════════════════════════════════════════
-     SECTION 1 — HERO (face-centered)
-     ══════════════════════════════════════════ -->
   <section class="hero">
     <div class="hero__topbar">
       <span>Academia da Independência</span>
@@ -1681,7 +1650,6 @@
     </div>
 
     <div class="hero__layout">
-      <!-- Left: headline + CTA -->
       <div class="hero__content">
         <p class="hero__year">Academia da Independência apresenta</p>
         <h1 class="hero__title">
@@ -1693,9 +1661,7 @@
         <a href="#formulario" class="hero__cta">Quero o relatório 2027</a>
       </div>
 
-      <!-- Right: face photo (large) -->
       <div class="hero__face">
-        <!-- Scanner overlay on right eye -->
         <div class="hero__scanner">
           <span class="hero__scanner-corner hero__scanner-corner--tl"></span>
           <span class="hero__scanner-corner hero__scanner-corner--tr"></span>
@@ -1705,7 +1671,6 @@
         </div>
         <div class="frame" style="top:-3%;right:-4%;width:66%;height:70%"><i></i><i></i><i></i><i></i></div>
         <div class="frame" style="bottom:-3%;left:-3%;width:44%;height:40%;--fdelay:-4.5s"><i></i><i></i><i></i><i></i></div>
-        <!-- Animated floating pixels -->
         <span class="pixel-float" style="--size:8px;--dx:15px;--dy:-55px;--dur:3.8s;--delay:0s;top:20%;left:8%"></span>
         <span class="pixel-float" style="--size:6px;--dx:-12px;--dy:-40px;--dur:4.2s;--delay:0.6s;top:55%;left:3%"></span>
         <span class="pixel-float" style="--size:10px;--dx:20px;--dy:-65px;--dur:5s;--delay:1.2s;top:70%;right:5%"></span>
@@ -1720,11 +1685,7 @@
     </div>
   </section>
 
-  <!-- ══════════════════════════════════════════
-     SECTION 2 — CONTEXT
-     ══════════════════════════════════════════ -->
   <section class="context">
-    <!-- Animated floating pixels in context -->
     <span class="pixel-float" style="--size:7px;--color:rgba(200,16,46,0.5);--dx:20px;--dy:-50px;--dur:5s;--delay:0.5s;top:15%;left:5%"></span>
     <span class="pixel-float" style="--size:5px;--color:rgba(200,16,46,0.4);--dx:-15px;--dy:-40px;--dur:4.5s;--delay:1.5s;top:60%;right:8%"></span>
     <span class="pixel-float" style="--size:8px;--color:rgba(200,16,46,0.3);--dx:12px;--dy:-55px;--dur:5.5s;--delay:2.5s;--anim:px-pulse;top:80%;left:12%"></span>
@@ -1750,9 +1711,6 @@
     </div>
   </section>
 
-  <!-- ══════════════════════════════════════════
-     SECTION 3 — REPORT (what's inside)
-     ══════════════════════════════════════════ -->
   <section class="report">
     <div class="container">
       <div class="report__visual reveal reveal--left">
@@ -1857,11 +1815,7 @@
     </div>
   </section>
 
-  <!-- ══════════════════════════════════════════
-     SECTION 4 — LEAD GENERATION
-     ══════════════════════════════════════════ -->
   <section class="leadgen" id="formulario">
-    <!-- Animated floating pixels in leadgen -->
     <span class="pixel-float" style="--size:7px;--color:rgba(200,16,46,0.5);--dx:-14px;--dy:-48px;--dur:4.4s;--delay:0.4s;top:12%;right:6%"></span>
     <span class="pixel-float" style="--size:5px;--color:rgba(200,16,46,0.4);--dx:16px;--dy:-38px;--dur:5s;--delay:1.6s;top:50%;right:3%"></span>
     <span class="pixel-float" style="--size:9px;--color:rgba(200,16,46,0.3);--dx:-10px;--dy:-52px;--dur:4.8s;--delay:2.2s;--anim:px-drift-diag;top:75%;right:10%"></span>
@@ -1870,20 +1824,16 @@
       <div class="leadgen__visual reveal reveal--left">
         <img src="img/procedimento-seringa.jpg" alt="Paciente recebendo procedimento estético facial com seringa" class="leadgen__img">
         <svg class="facemap" viewBox="0 0 675 1200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-          <!-- linhas de mapeamento -->
           <path class="fm-line" pathLength="1" d="M95 520 L235 640 L243 778 L190 960" />
           <path class="fm-line fm-line--2" pathLength="1" d="M56 822 L150 736 L235 640" />
           <path id="fm-track-1" d="M95 520 L235 640 L243 778 L190 960" fill="none" />
           <path id="fm-track-2" d="M56 822 L150 736 L235 640" fill="none" />
-          <!-- guias finas -->
           <path class="fm-guide" pathLength="1" d="M0 520 H95" />
           <path class="fm-guide fm-guide--2" pathLength="1" d="M243 778 H410" />
-          <!-- cruzes de referência -->
           <path class="fm-cross" d="M118 322 h10 M123 317 v10" />
           <path class="fm-cross" d="M318 588 h10 M323 583 v10" />
           <path class="fm-cross" d="M300 900 h10 M305 895 v10" />
           <path class="fm-cross" d="M120 1080 h10 M125 1075 v10" />
-          <!-- zonas interativas -->
           <g class="fm-zone" style="--i:0">
             <rect class="fm-box" pathLength="1" x="14" y="398" width="206" height="168" />
             <path class="fm-corner" d="M14 418 V398 H34 M200 398 H220 V418 M220 546 V566 H200 M34 566 H14 V546" />
@@ -1921,7 +1871,6 @@
             <circle class="fm-dot" cx="56" cy="822" r="3" />
             <circle class="fm-hit" cx="56" cy="822" r="26" />
           </g>
-          <!-- pontos percorrendo as linhas -->
           <circle class="fm-runner" r="3.2">
             <animateMotion dur="7s" begin="3.2s" repeatCount="indefinite">
               <mpath href="#fm-track-1" />
@@ -1947,14 +1896,13 @@
         <p class="leadgen__subtitle">Preencha os campos e baixe o PDF na hora.</p>
 
         <form class="form" id="lead-form">
-          <!-- Armadilha para robôs: campo invisível para pessoas; se vier preenchido, o envio é descartado -->
           <div class="form__hp" aria-hidden="true">
             <label for="site_empresa">Não preencha este campo</label>
             <input type="text" id="site_empresa" name="site_empresa" tabindex="-1" autocomplete="off">
           </div>
           <div class="form__group">
-            <label class="form__label" for="nome">Nome</label>
-            <input class="form__input" type="text" id="nome" name="nome" placeholder="Seu nome completo" required>
+            <label class="form__label" for="nome">Nome e sobrenome</label>
+            <input class="form__input" type="text" id="nome" name="nome" placeholder="Seu nome e sobrenome" autocomplete="name" required>
           </div>
           <div class="form__group">
             <label class="form__label" for="email">E-mail</label>
@@ -2012,9 +1960,6 @@
     </div>
   </section>
 
-  <!-- ══════════════════════════════════════════
-     FOOTER
-     ══════════════════════════════════════════ -->
   <footer class="footer">
     <div class="container">
       <p class="footer__text">Futurologia da Beauty Economy 2027 por Academia da Independência</p>
@@ -2027,7 +1972,7 @@
   </footer>
 
   <script>
-    // Envio do lead para o Make (→ Pipedrive, funil da Academia, e Brevo) e download do relatório
+
     (function () {
       var PDF_URL = 'relatorio-beauty-economy-2027.pdf';
       var WEBHOOK_URL = 'https://hook.eu2.make.com/d61jvd29nvfnttwk7qpw9tu4z2yevpoa';
@@ -2035,7 +1980,6 @@
       var form = document.getElementById('lead-form');
       if (!form) return;
 
-      // Guarda UTMs/click IDs da URL para não perder se a pessoa navegar antes de enviar
       var qs = new URLSearchParams(location.search);
       TRACK_KEYS.forEach(function (k) {
         var v = qs.get(k);
@@ -2043,14 +1987,14 @@
       });
 
       function sendLead() {
-        if (form.site_empresa && form.site_empresa.value) return; // robô: não envia
+        if (form.site_empresa && form.site_empresa.value) return;
         var data = new URLSearchParams();
         new FormData(form).forEach(function (v, k) { if (k !== 'site_empresa') data.append(k, v); });
         data.set('consentimento', form.consentimento.checked ? 'sim' : 'nao');
         TRACK_KEYS.forEach(function (k) {
           var v = qs.get(k);
           if (!v) { try { v = sessionStorage.getItem(k); } catch (err) { } }
-          if (v) data.set(k, v); // campos vazios são recusados pelo Pipedrive
+          if (v) data.set(k, v);
         });
         data.set('origem', location.href);
         try {
@@ -2058,8 +2002,15 @@
         } catch (err) { }
       }
 
+      function checkNome() {
+        var partes = form.nome.value.trim().split(/\s+/).filter(function (p) { return p.length >= 2; });
+        form.nome.setCustomValidity(partes.length >= 2 ? '' : 'Informe seu nome e sobrenome.');
+      }
+      form.nome.addEventListener('input', checkNome);
+
       form.addEventListener('submit', function (e) {
         e.preventDefault();
+        checkNome();
         if (!form.checkValidity()) { form.reportValidity(); return; }
         if (form.dataset.sent) { return; }
         form.dataset.sent = '1';
@@ -2097,7 +2048,6 @@
       var mkMap = document.querySelector('.mk3d__map');
       if (mkMap) mapObs.observe(mkMap);
 
-      /* Mockup: inclinação 3D e proximidade dos marcadores reagem ao cursor/toque */
       var mk = document.getElementById('mk3d');
       var reduceMk = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (mk && !reduceMk) {
