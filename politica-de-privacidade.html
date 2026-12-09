@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Política de Privacidade — Academia da Independência</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
+    }
+
+    :root {
+      --red: #C8102E;
+      --black: #0A0A0A;
+      --warm-bg: #F5F3F0;
+      --text: #333333;
+      --text-light: #666666;
+      --side-pad: clamp(24px, 5vw, 80px);
+    }
+
+    html {
+      -webkit-font-smoothing: antialiased
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: #fff;
+      line-height: 1.7
+    }
+
+    a {
+      color: var(--red)
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 28px var(--side-pad);
+      max-width: 1400px;
+      margin: 0 auto
+    }
+
+    .topbar span,
+    .topbar a {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      text-decoration: none
+    }
+
+    .topbar a:hover {
+      color: var(--red)
+    }
+
+    .head {
+      background: var(--warm-bg);
+      padding: clamp(56px, 8vw, 96px) var(--side-pad)
+    }
+
+    .head__inner,
+    .doc {
+      max-width: 760px;
+      margin: 0 auto
+    }
+
+    .eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--red);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px
+    }
+
+    .eyebrow::after {
+      content: '';
+      width: 36px;
+      height: 2px;
+      background: var(--red)
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: var(--black);
+      margin-bottom: 16px
+    }
+
+    .updated {
+      font-size: 0.9rem;
+      color: var(--text-light)
+    }
+
+    .doc {
+      padding: clamp(48px, 7vw, 80px) var(--side-pad) 96px
+    }
+
+    .doc>p:first-child {
+      font-size: 1.05rem
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--black);
+      margin: 48px 0 14px;
+      padding-top: 24px;
+      border-top: 1px solid #E5E2DE
+    }
+
+    h2 span {
+      color: var(--red);
+      margin-right: 8px
+    }
+
+    p {
+      margin-bottom: 14px
+    }
+
+    ul {
+      margin: 0 0 16px 20px
+    }
+
+    li {
+      margin-bottom: 8px
+    }
+
+    li::marker {
+      color: var(--red)
+    }
+
+    strong {
+      color: var(--black)
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 8px 0 20px
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem
+    }
+
+    th,
+    td {
+      text-align: left;
+      vertical-align: top;
+      padding: 12px 14px;
+      border-bottom: 1px solid #E5E2DE
+    }
+
+    th {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      background: var(--warm-bg)
+    }
+
+    .box {
+      background: var(--warm-bg);
+      border-left: 3px solid var(--red);
+      padding: 20px 24px;
+      margin: 8px 0 20px
+    }
+
+    .box p:last-child {
+      margin-bottom: 0
+    }
+
+    /* Campos a preencher antes de publicar — remover a classe quando preenchido */
+    .todo {
+      background: #FFE680;
+      color: #000;
+      padding: 0 4px;
+      font-weight: 600
+    }
+
+    footer {
+      background: var(--black);
+      color: rgba(255, 255, 255, 0.5);
+      padding: 40px var(--side-pad);
+      font-size: 0.82rem;
+      text-align: center
+    }
+
+    footer a {
+      color: rgba(255, 255, 255, 0.7)
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="topbar">
+    <span>Academia da Independência</span>
+    <a href="index.html">← Voltar ao relatório</a>
+  </div>
+
+  <header class="head">
+    <div class="head__inner">
+      <p class="eyebrow">Privacidade</p>
+      <h1>Política de Privacidade</h1>
+      <p class="updated">Página do relatório Futurologia da Beauty Economy 2027 · Última atualização: 8 de dezembro de 2026</p>
+    </div>
+  </header>
+
+  <main class="doc">
+
+    <p>Esta Política explica como a Academia da Independência coleta, usa, compartilha e protege os dados pessoais de quem preenche o formulário para receber o relatório <strong>Futurologia da Beauty Economy 2027</strong>, conforme a Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018 — LGPD).</p>
+
+    <h2><span>01</span>Quem é responsável pelos seus dados</h2>
+    <p>A controladora dos dados é <strong>Academia da Independencia LTDA</strong>, inscrita no CNPJ sob o nº 54.240.613/0001-25, responsável pela marca Academia da Independência.</p>
+    <p>Para qualquer assunto relacionado aos seus dados, fale com o nosso Encarregado pelo Tratamento de Dados Pessoais (DPO) pelo e-mail <a href="mailto:privacidade@academiadaindependencia.com">privacidade@academiadaindependencia.com</a>.</p>
+
+    <h2><span>02</span>Quais dados coletamos</h2>
+    <p><strong>Dados que você informa no formulário:</strong></p>
+    <ul>
+      <li>nome completo;</li>
+      <li>e-mail;</li>
+      <li>número de WhatsApp;</li>
+      <li>profissão;</li>
+      <li>se você tem clínica ou consultório próprio;</li>
+      <li>se você já foi aluna ou comprou algum produto da Academia da Independência;</li>
+      <li>seu aceite para receber conteúdos e contatos.</li>
+    </ul>
+    <p><strong>Dados registrados automaticamente no envio:</strong></p>
+    <ul>
+      <li>o endereço da página em que você preencheu o formulário;</li>
+      <li>parâmetros de campanha presentes no link de acesso, quando existirem (utm_source, utm_medium, utm_campaign, utm_content, utm_term) e identificadores de clique de anúncios do Google (gclid) e do Meta (fbclid). Esses parâmetros ficam guardados no seu navegador apenas durante a sessão, para não se perderem até o envio do formulário.</li>
+    </ul>
+    <p>Esta página não usa cookies próprios de publicidade ou de análise. Para exibir a tipografia, a página carrega fontes do serviço Google Fonts, o que faz o seu navegador se conectar aos servidores do Google e informar dados técnicos, como o endereço IP.</p>
+
+    <h2><span>03</span>Para que usamos seus dados</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Finalidade</th>
+            <th>Base legal (LGPD)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Liberar o download do relatório que você solicitou.</td>
+            <td>Execução de procedimentos a pedido do titular (art. 7º, V).</td>
+          </tr>
+          <tr>
+            <td>Entrar em contato com você, por e-mail e WhatsApp, para apresentar conteúdos, eventos, cursos e serviços da Academia da Independência relacionados ao mercado da harmonização.</td>
+            <td>Consentimento (art. 7º, I), dado ao marcar a caixa de aceite do formulário.</td>
+          </tr>
+          <tr>
+            <td>Enviar conteúdos por e-mail, como novidades e materiais sobre o mercado.</td>
+            <td>Consentimento (art. 7º, I).</td>
+          </tr>
+          <tr>
+            <td>Entender de quais campanhas e canais vêm os cadastros, para melhorar a divulgação dos nossos materiais.</td>
+            <td>Legítimo interesse (art. 7º, IX), limitado aos parâmetros de campanha descritos acima.</td>
+          </tr>
+          <tr>
+            <td>Cumprir obrigações legais e exercer direitos em processos, se necessário.</td>
+            <td>Cumprimento de obrigação legal e exercício regular de direitos (art. 7º, II e VI).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Não vendemos seus dados pessoais e não os usamos para finalidades diferentes das descritas aqui.</p>
+
+    <h2><span>04</span>Transferência internacional</h2>
+    <p>Alguns dos fornecedores de tecnologia que usamos para operar o formulário e o envio de e-mails armazenam dados em servidores fora do Brasil, em especial na União Europeia e nos Estados Unidos. Nesses casos, a transferência segue o art. 33 da LGPD, com fornecedores que adotam garantias contratuais e padrões de proteção de dados compatíveis com a lei brasileira.</p>
+
+    <h2><span>05</span>Por quanto tempo guardamos</h2>
+    <p>Mantemos seus dados enquanto o seu consentimento estiver válido e houver relacionamento com a Academia da Independência. Se você revogar o consentimento ou pedir a exclusão, apagaremos ou anonimizaremos os dados, exceto aqueles que precisarmos guardar para cumprir obrigações legais ou exercer direitos, pelo prazo que a lei permitir.</p>
+
+    <h2><span>06</span>Seus direitos</h2>
+    <p>Conforme o art. 18 da LGPD, você pode, a qualquer momento e sem custo:</p>
+    <ul>
+      <li>confirmar se tratamos seus dados e ter acesso a eles;</li>
+      <li>corrigir dados incompletos, inexatos ou desatualizados;</li>
+      <li>pedir a anonimização, o bloqueio ou a eliminação de dados desnecessários ou tratados em desconformidade com a lei;</li>
+      <li>pedir a portabilidade dos dados a outro fornecedor;</li>
+      <li>pedir a eliminação dos dados tratados com base no seu consentimento;</li>
+      <li>saber com quem compartilhamos seus dados;</li>
+      <li>ser informada sobre a possibilidade de não dar o consentimento e as consequências disso;</li>
+      <li>revogar o consentimento;</li>
+      <li>apresentar reclamação à Autoridade Nacional de Proteção de Dados (ANPD).</li>
+    </ul>
+    <div class="box">
+      <p><strong>Como exercer seus direitos:</strong> envie um e-mail para <a href="mailto:privacidade@academiadaindependencia.com">privacidade@academiadaindependencia.com</a>. Para deixar de receber nossos e-mails, basta clicar no link de descadastro que aparece no rodapé de cada mensagem. Para deixar de receber mensagens no WhatsApp, responda pedindo a interrupção do contato.</p>
+    </div>
+
+    <h2><span>07</span>Segurança</h2>
+    <p>Adotamos medidas técnicas e administrativas para proteger seus dados contra acessos não autorizados, perda ou uso indevido, como envio por conexão criptografada (HTTPS), uso de fornecedores com práticas reconhecidas de segurança e acesso aos sistemas restrito à equipe que precisa dos dados para trabalhar.</p>
+
+    <h2><span>08</span>Menores de idade</h2>
+    <p>O relatório é voltado a profissionais da área da saúde e da estética. Não coletamos intencionalmente dados de menores de 18 anos.</p>
+
+    <h2><span>09</span>Alterações nesta Política</h2>
+    <p>Podemos atualizar esta Política para refletir mudanças na lei ou na forma como tratamos os dados. A data da última atualização fica sempre indicada no topo desta página.</p>
+
+  </main>
+
+  <footer>
+    <p>Futurologia da Beauty Economy 2027 por Academia da Independência · <a href="index.html">Voltar ao relatório</a></p>
+  </footer>
+
+</body>
+
+</html>
